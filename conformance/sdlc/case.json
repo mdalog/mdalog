@@ -1,0 +1,7 @@
+{
+  "name": "sdlc",
+  "description": "The unprefixed sdlc graph, built bare (no --graph): every row form, the full declared edge vocabulary as source tokens, the retired and malformed forms, the four overlay folds, near misses, forward references and the author overlay.",
+  "graph": null,
+  "expect_exit": 0,
+  "golden": "expected/entries.json"
+}

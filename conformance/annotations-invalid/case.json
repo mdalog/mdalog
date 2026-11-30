@@ -1,0 +1,7 @@
+{
+  "name": "annotations-invalid",
+  "description": "annotations.json (resolved next to --out, i.e. a file BELOW the scratch scope root rather than the scope root itself) is not valid JSON. The build must fail with exit 3 and an error envelope naming that path — the case an equality-based scope redaction gets wrong on any path below the scope root.",
+  "graph": null,
+  "expect_exit": 3,
+  "golden": "expected/stderr.json"
+}

@@ -1,0 +1,6 @@
+{
+  "details": {
+    "path": "<scope>/annotations.json"
+  },
+  "error": "annotations.json is not valid JSON"
+}

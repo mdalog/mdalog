@@ -1,0 +1,7 @@
+{
+  "name": "config-sources",
+  "description": "D-107's .entries-config.json source plane on a bare build: the configured list replaces the default triplet, and a default-triplet file that the config does not name must not be read.",
+  "graph": null,
+  "expect_exit": 0,
+  "golden": "expected/entries.json"
+}

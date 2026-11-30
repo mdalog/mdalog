@@ -1,0 +1,49 @@
+{
+  "source_files": [
+    "docs/notes.md"
+  ],
+  "counts": {
+    "decision": 2,
+    "finding": 0,
+    "observation": 0,
+    "principle": 0,
+    "question": 0,
+    "thesis": 0,
+    "total": 2
+  },
+  "entries": [
+    {
+      "id": "D-01",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-decision-in-a-configured",
+      "content": "A decision in a configured, non-default source.",
+      "source": {
+        "file": "docs/notes.md",
+        "line": 10
+      }
+    },
+    {
+      "id": "D-02",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-decision-with-an-edge-in-a-configured-source",
+      "content": "A decision with an edge in a configured source.",
+      "source": {
+        "file": "docs/notes.md",
+        "line": 11
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-01"
+        }
+      ]
+    }
+  ],
+  "forward_references": [],
+  "near_miss_definitions": []
+}

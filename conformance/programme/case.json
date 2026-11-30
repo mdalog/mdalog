@@ -1,0 +1,7 @@
+{
+  "name": "programme",
+  "description": "A prefixed graph read by the lenient grammar; the corpus also pins the negative that this grammar has no typed-edge path.",
+  "graph": "research-cf",
+  "expect_exit": 0,
+  "golden": "expected/entries.cf.json"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "config-empty-sources",
+  "description": "An empty .sources array. The build must fail with the D-34 error envelope on stderr and exit 2, not produce an empty index.",
+  "graph": null,
+  "expect_exit": 2,
+  "golden": "expected/stderr.json"
+}

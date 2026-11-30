@@ -1,0 +1,14 @@
+{
+  "$comment": "Scratch scope with one PREFIXED graph read by the lenient grammar.",
+  "version": 1,
+  "graphs": {
+    "research-fx": {
+      "idPrefix": "FX-",
+      "types": { "decision": "D", "question": "Q" },
+      "extractor": "programme",
+      "sources": ["docs/research-programmes/fixture/log.md"],
+      "shardDir": "docs/research-programmes/fixture/log",
+      "index": "index/entries.fx.json"
+    }
+  }
+}

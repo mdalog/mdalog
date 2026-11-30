@@ -1,0 +1,45 @@
+# Streamable-HTTP on 127.0.0.1. LoopbackBindGuard refuses any other address; it is also set here
+# so the default is safe with no configuration.
+server:
+  address: 127.0.0.1
+  port: 3737
+
+spring:
+  application:
+    name: mdalog-mcp
+  main:
+    banner-mode: off
+  ai:
+    mcp:
+      server:
+        name: mdalog-mcp
+        version: 0.1.0
+        protocol: STREAMABLE
+        type: SYNC
+        streamable-http:
+          mcp-endpoint: /mcp
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
+          completion: false
+        # Must outlast mdalog.mcp.ask-timeout-ms, which entries.ask can block for.
+        request-timeout: 120s
+
+mdalog:
+  mcp:
+    # Repo root the server serves; defaults to the process working directory.
+    graph: ""
+    # Extra browser origins allowed to reach POST /mcp. Empty means only loopback origins and
+    # clients that send no Origin, with a loopback Host (OriginGuard).
+    allowed-origins: []
+    debounce-ms: 100
+    dump-interval-ms: 30000
+    ask-timeout-ms: 60000
+
+logging:
+  level:
+    com.mdalog: INFO
+    # EntriesContract compiles the whole spec document, so its metadata keys (note, source,
+    # capability, ops) trigger an unknown-keyword warning per key at startup.
+    com.networknt.schema.keyword.UnknownKeywordFactory: ERROR

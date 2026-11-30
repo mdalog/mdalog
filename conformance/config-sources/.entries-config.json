@@ -1,0 +1,4 @@
+{
+  "$comment": "A client repo that follows the mdalog convention without the full SDLC scaffolding: one source file, not the default triplet.",
+  "sources": ["docs/notes.md"]
+}

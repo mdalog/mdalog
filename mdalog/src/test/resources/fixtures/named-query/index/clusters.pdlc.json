@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-09-10T00:00:00Z",
+  "graph": "pdlc-clusters",
+  "clusters": [
+    {
+      "id": "PD-CL-01",
+      "name": "Why layer",
+      "description": "Comprehension — intent review.",
+      "status": "active",
+      "source": {
+        "file": "docs/clusters/pdlc-clusters.md",
+        "line": 3
+      }
+    },
+    {
+      "id": "PD-CL-02",
+      "name": "GTM",
+      "description": "Go-to-market.",
+      "status": "active",
+      "source": {
+        "file": "docs/clusters/pdlc-clusters.md",
+        "line": 9
+      }
+    }
+  ],
+  "memberships": [
+    {
+      "id": "PD-CM-01",
+      "cluster": "PD-CL-01",
+      "entry": "PD-D-01",
+      "status": "active"
+    },
+    {
+      "id": "PD-CM-02",
+      "cluster": "PD-CL-01",
+      "entry": "PD-Q-01",
+      "status": "active"
+    },
+    {
+      "id": "PD-CM-03",
+      "cluster": "PD-CL-02",
+      "entry": "PD-D-02",
+      "status": "active"
+    },
+    {
+      "id": "PD-CM-04",
+      "cluster": "PD-CL-02",
+      "entry": "PD-D-03",
+      "status": "removed"
+    }
+  ],
+  "by_cluster": {
+    "PD-CL-01": [
+      "PD-D-01",
+      "PD-Q-01"
+    ],
+    "PD-CL-02": [
+      "PD-D-02"
+    ]
+  },
+  "by_entry": {
+    "PD-D-01": [
+      "PD-CL-01"
+    ],
+    "PD-D-02": [
+      "PD-CL-02"
+    ],
+    "PD-Q-01": [
+      "PD-CL-01"
+    ]
+  },
+  "counts": {
+    "clusters": 2,
+    "memberships": 3
+  }
+}

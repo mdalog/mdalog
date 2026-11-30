@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.mdalog</groupId>
+  <artifactId>mdalog-parent</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>mdalog</name>
+  <description>mdalog (MarkDownAppendLog): an append-only Markdown log of typed entries. Parser, fold, index, CLI and MCP server.</description>
+
+  <licenses>
+    <license>
+      <name>MIT</name>
+      <url>https://opensource.org/license/mit</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <modules>
+    <module>mdalog</module>
+    <module>mdalog-cli</module>
+    <module>mdalog-mcp</module>
+  </modules>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.build.resourceEncoding>UTF-8</project.build.resourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <!-- Reproducible builds: fixed entry timestamps in every jar. -->
+    <project.build.outputTimestamp>2026-09-10T00:00:00Z</project.build.outputTimestamp>
+
+    <jackson.version>2.18.3</jackson.version>
+    <picocli.version>4.7.6</picocli.version>
+    <junit.version>5.11.4</junit.version>
+    <!-- Spring lives in mdalog-mcp only; mdalog and mdalog-cli stay Spring-free. -->
+    <spring-boot.version>4.1.1</spring-boot.version>
+    <spring-ai.version>2.0.1</spring-ai.version>
+    <json-schema-validator.version>3.0.0</json-schema-validator.version>
+    <!-- ingest's LLM reranker only; mdalog and mdalog-cli stay free of it too. -->
+    <anthropic-java.version>2.34.0</anthropic-java.version>
+
+    <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
+    <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
+    <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
+    <maven-shade-plugin.version>3.6.0</maven-shade-plugin.version>
+    <!--
+      Release native builds only (-Pnative in mdalog-cli and mdalog-mcp); last line compatible
+      with GraalVM CE 21. The plugin is; the mdalog-mcp profile is not, because Spring
+      Framework 7's AOT emits only the GraalVM for JDK 23+ reachability-metadata.json (see the
+      note on that profile in mdalog-mcp/pom.xml).
+    -->
+    <native-maven-plugin.version>0.10.6</native-maven-plugin.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>${junit.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!--
+        Jackson 2, pinned at databind only. mdalog's identity encoder is hand-written, but
+        Json/JqPretty go through databind, so the version that produces their output stays pinned.
+
+        Do not also pin jackson-core / jackson-annotations to ${jackson.version}. Spring Boot 4
+        manages both Jackson lines (jackson-2-bom 2.21.5 and jackson-bom 3.1.5) and mdalog-mcp needs
+        both. Jackson 3 reuses the Jackson 2 `com.fasterxml.jackson.annotation` artifact and needs
+        2.19+ of it, so holding jackson-annotations at 2.18.3 makes every Jackson 3 mapper fail to
+        initialise. Databind 2.18.3 is supported against a newer core/annotations of the same major,
+        which is what mdalog-mcp gets; core and cli import no Boot BOM and keep a clean 2.18.3 triple.
+      -->
+      <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>${jackson.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>info.picocli</groupId>
+        <artifactId>picocli</artifactId>
+        <version>${picocli.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>${maven-compiler-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${maven-surefire-plugin.version}</version>
+          <configuration>
+            <!-- The forked test JVM derives sun.jnu.encoding from its locale; under a C/POSIX
+                 locale it mangles non-ASCII argv handed to child processes
+                 (a MDALOG_BIN native binary), which the tests then read as a divergence.
+                 Pin a UTF-8 locale for the fork so the harness is not the variable. -->
+            <environmentVariables>
+              <LC_ALL>C.UTF-8</LC_ALL>
+            </environmentVariables>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>${maven-jar-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-shade-plugin</artifactId>
+          <version>${maven-shade-plugin.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

@@ -1,0 +1,1 @@
+{"entries":["x",{"id":"D-01","type":"decision","status":"settled","slug":"after-a-string-row","source":{"file":"docs/log.md","line":1},"references":["D-02"],"relationships":[{"type":"supports","target":"D-02"}]}]}

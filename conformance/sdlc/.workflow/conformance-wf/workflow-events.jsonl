@@ -1,0 +1,7 @@
+{"ts":"2026-01-02T03:04:05Z","event":"decision.recorded","workflow_id":"conformance-wf","entry_ref":"D-50"}
+{"ts":"2026-01-02T03:05:06Z","event":"decision.recorded","workflow_id":"conformance-wf","entry_ref":"P-20"}
+{"ts":"2026-01-02T03:06:07Z","event":"decision.recorded","workflow_id":"conformance-wf","entry_ref":"D-50"}
+{"ts":"2026-01-02T03:07:08Z","event":"decision.recorded","workflow_id":"conformance-wf","entry_ref":"D-98"}
+{"ts":"2026-01-02T03:08:09Z","event":"decision.recorded","workflow_id":"conformance-wf","entry_ref":"Q-98"}
+{"ts":"2026-01-02T03:09:10Z","event":"note","workflow_id":"conformance-wf","entry_ref":"not-an-id"}
+{"ts":"2026-01-02T03:10:11Z","event":"note","workflow_id":"conformance-wf"}

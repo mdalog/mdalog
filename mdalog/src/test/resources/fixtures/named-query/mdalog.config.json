@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "defaultGraph": "sdlc",
+  "graphs": {
+    "sdlc": {
+      "idPrefix": "",
+      "types": { "decision": "D", "principle": "P", "question": "Q", "finding": "F", "thesis": "T", "observation": "O" },
+      "sources": ["docs/log.md"],
+      "shardDir": "docs/log",
+      "index": "index/entries.json"
+    },
+    "pdlc": {
+      "idPrefix": "PD-",
+      "types": { "decision": "D", "hypothesis": "H", "finding": "F", "risk": "R", "question": "Q", "principle": "P", "unsorted": "U" },
+      "sources": ["docs/pdlc.md"],
+      "shardDir": "docs/pdlc-log",
+      "index": "index/entries.pdlc.json"
+    },
+    "pdlc-clusters": {
+      "idPrefix": "PD-",
+      "types": { "cluster": "CL", "membership": "CM" },
+      "sources": [],
+      "shardDir": "docs/clusters",
+      "index": "index/clusters.pdlc.json"
+    },
+    "research-unbuilt": {
+      "idPrefix": "RU-",
+      "types": { "decision": "D" },
+      "sources": ["docs/ru.md"],
+      "shardDir": "docs/ru-log",
+      "index": "index/entries.ru.json"
+    }
+  }
+}

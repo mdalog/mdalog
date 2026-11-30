@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "id": "D-01",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a",
+      "content": "a",
+      "source": {
+        "file": "docs/log.md",
+        "line": 1
+      },
+      "identity": "entry_00000000dead"
+    },
+    {
+      "id": "D-02",
+      "type": "decision",
+      "status": "settled",
+      "slug": "b",
+      "content": "b",
+      "source": {
+        "file": "docs/log.md",
+        "line": 2
+      },
+      "identity": "entry_00000000dead"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-01-01T00:00:00Z",
+  "source_files": [
+    "docs/sdlc-design.md",
+    "docs/tech-spec.md",
+    "docs/log.md"
+  ],
+  "counts": {
+    "decision": 8,
+    "finding": 0,
+    "observation": 0,
+    "principle": 2,
+    "question": 2,
+    "thesis": 0,
+    "total": 12
+  },
+  "entries": [
+    {
+      "id": "D-01",
+      "type": "decision",
+      "status": "settled",
+      "slug": "the-scope-is-fictional",
+      "content": "The scope is fictional. Bullet-form paragraph definition.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 5
+      }
+    },
+    {
+      "id": "D-02",
+      "type": "decision",
+      "status": "settled",
+      "slug": "another-decision-in-bullet-form",
+      "content": "Another decision in bullet form, references D-01.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 6
+      },
+      "references": [
+        "D-01"
+      ]
+    },
+    {
+      "id": "D-03",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-table-cell-decision-referencing-p-01",
+      "content": "A table-cell decision referencing P-01",
+      "source": {
+        "file": "docs/log.md",
+        "line": 10
+      },
+      "references": [
+        "P-01"
+      ]
+    },
+    {
+      "id": "D-04",
+      "type": "decision",
+      "status": "reversed",
+      "slug": "another-table-cell-decision",
+      "content": "Another table-cell decision",
+      "source": {
+        "file": "docs/log.md",
+        "line": 11
+      },
+      "superseded_by": "D-07"
+    },
+    {
+      "id": "D-05",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-typed-edge-decision-supporting-d-03",
+      "content": "A typed-edge decision supporting D-03",
+      "source": {
+        "file": "docs/log.md",
+        "line": 20
+      },
+      "references": [
+        "D-03"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-03"
+        }
+      ]
+    },
+    {
+      "id": "D-06",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-decision-with-multiple-typed-edges",
+      "content": "A decision with multiple typed edges",
+      "source": {
+        "file": "docs/log.md",
+        "line": 21
+      },
+      "references": [
+        "D-01",
+        "D-04"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        },
+        {
+          "type": "contradicts",
+          "target": "D-04"
+        }
+      ]
+    },
+    {
+      "id": "D-07",
+      "type": "decision",
+      "status": "settled",
+      "slug": "supersedes-d-04-with-a-refined-model",
+      "content": "supersedes D-04 with a refined model",
+      "source": {
+        "file": "docs/log.md",
+        "line": 22
+      },
+      "references": [
+        "D-04"
+      ],
+      "relationships": [
+        {
+          "type": "supersedes",
+          "target": "D-04"
+        }
+      ]
+    },
+    {
+      "id": "D-08",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-cross-graph-decision-realizing-pd-d-06-from-the",
+      "content": "A cross-graph decision realizing PD-D-06 from the PDLC graph",
+      "source": {
+        "file": "docs/log.md",
+        "line": 23
+      },
+      "references": [
+        "PD-D-06"
+      ],
+      "relationships": [
+        {
+          "type": "references",
+          "target": "PD-D-06"
+        }
+      ]
+    },
+    {
+      "id": "P-01",
+      "type": "principle",
+      "status": "settled",
+      "name": "first-principle",
+      "slug": "first-principle",
+      "content": "First principle statement, references D-01.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 7
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "P-02",
+      "type": "principle",
+      "status": "settled",
+      "name": "second-principle",
+      "slug": "second-principle",
+      "content": "Second principle statement, derived from D-03 and D-04.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 8
+      },
+      "references": [
+        "D-03",
+        "D-04"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-03"
+        },
+        {
+          "type": "derived-from",
+          "target": "D-04"
+        }
+      ]
+    },
+    {
+      "id": "Q-01",
+      "type": "question",
+      "status": "open",
+      "slug": "an-open-question",
+      "content": "An open question",
+      "source": {
+        "file": "docs/log.md",
+        "line": 15
+      }
+    },
+    {
+      "id": "Q-02",
+      "type": "question",
+      "status": "resolved",
+      "slug": "a-resolved-question",
+      "content": "A resolved question",
+      "source": {
+        "file": "docs/log.md",
+        "line": 16
+      },
+      "references": [
+        "D-03"
+      ]
+    }
+  ],
+  "forward_references": [],
+  "near_miss_definitions": []
+}

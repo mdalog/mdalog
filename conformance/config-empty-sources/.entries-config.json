@@ -1,0 +1,4 @@
+{
+  "$comment": "An empty sources array. `.sources` must be a NON-EMPTY array of relative file paths, so this is the D-34 error-envelope path, not an empty index.",
+  "sources": []
+}

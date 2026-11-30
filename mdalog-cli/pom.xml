@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.mdalog</groupId>
+    <artifactId>mdalog-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>mdalog-cli</artifactId>
+  <name>mdalog-cli</name>
+  <description>picocli front end: `mdalog build --graph ... --scope ... --out ...`. Not Spring Boot.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.mdalog</groupId>
+      <artifactId>mdalog</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <!-- TreeDiff, the golden-diff helper the conformance test shares with core's own. -->
+      <groupId>com.mdalog</groupId>
+      <artifactId>mdalog</artifactId>
+      <version>${project.version}</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>info.picocli</groupId>
+      <artifactId>picocli</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>mdalog</finalName>
+    <!-- Filtering substitutes ${project.version} into mdalog-version.properties so MdalogVersionProvider reads the reactor version at
+         runtime instead of a hard-coded literal. -->
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <!-- picocli-codegen generates the native-image reflection metadata
+               for the command tree; the native
+               build picks it up from META-INF/native-image. -->
+          <annotationProcessorPaths>
+            <path>
+              <groupId>info.picocli</groupId>
+              <artifactId>picocli-codegen</artifactId>
+              <version>${picocli.version}</version>
+            </path>
+          </annotationProcessorPaths>
+          <compilerArgs>
+            <arg>-Aproject=com.mdalog/mdalog-cli</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                    <exclude>META-INF/versions/*/module-info.class</exclude>
+                    <exclude>module-info.class</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>com.mdalog.cli.MdalogCli</mainClass>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <!-- Release build: `mvn -Pnative -DskipTests package`
+       with JAVA_HOME at a GraalVM CE 21 that has native-image installed produces
+       mdalog-cli/target/mdalog. Never active by default: the JVM loop (`mvn verify`)
+       needs no native toolchain. Reflection metadata for the command tree is what
+       picocli-codegen emits at compile time (META-INF/native-image/picocli-generated);
+       core's Jackson use is untyped (tree model / Object.class), so it needs none.
+       -march=compatibility keeps a release binary runnable on any CPU of its
+       architecture; the encoding properties pin UTF-8 whatever locale the caller
+       has, so a native `mdalog` writes the same bytes as `java -jar mdalog.jar`. -->
+  <profiles>
+    <profile>
+      <id>native</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.graalvm.buildtools</groupId>
+            <artifactId>native-maven-plugin</artifactId>
+            <version>${native-maven-plugin.version}</version>
+            <extensions>true</extensions>
+            <executions>
+              <execution>
+                <id>build-native</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>compile-no-fork</goal>
+                </goals>
+              </execution>
+            </executions>
+            <configuration>
+              <imageName>mdalog</imageName>
+              <mainClass>com.mdalog.cli.MdalogCli</mainClass>
+              <fallback>false</fallback>
+              <skipNativeTests>true</skipNativeTests>
+              <buildArgs>
+                <buildArg>--no-fallback</buildArg>
+                <buildArg>-march=compatibility</buildArg>
+                <buildArg>-H:+ReportExceptionStackTraces</buildArg>
+                <!-- GraalVM does not bundle arbitrary classpath resources by
+                     default; this is what embeds the filtered
+                     mdalog-version.properties into the native
+                     binary so MdalogVersionProvider can read it. -->
+                <buildArg>-H:IncludeResources=mdalog-version\.properties</buildArg>
+                <buildArg>-Dfile.encoding=UTF-8</buildArg>
+                <buildArg>-Dstdout.encoding=UTF-8</buildArg>
+                <buildArg>-Dstderr.encoding=UTF-8</buildArg>
+                <buildArg>-Dsun.jnu.encoding=UTF-8</buildArg>
+              </buildArgs>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

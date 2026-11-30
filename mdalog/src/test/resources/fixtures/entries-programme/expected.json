@@ -1,0 +1,78 @@
+{
+  "graph": "research-fx",
+  "source_files": [
+    "docs/research-programmes/fixture/log.md"
+  ],
+  "counts": {
+    "total": 5,
+    "decision": 3,
+    "question": 2
+  },
+  "entries": [
+    {
+      "id": "FX-D-01",
+      "type": "decision",
+      "status": "settled",
+      "content": "A table-cell definition that cites the sdlc decision D-01 across graphs.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 11
+      },
+      "provenance": "defined",
+      "slug": "a-table-cell-definition-that-cites-the-sdlc-decision-d",
+      "references": [
+        "D-01"
+      ]
+    },
+    {
+      "id": "FX-D-02",
+      "type": "decision",
+      "status": "settled",
+      "content": "A heading-form definition",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 15
+      },
+      "provenance": "defined",
+      "slug": "a-heading-form-definition"
+    },
+    {
+      "id": "FX-D-03",
+      "type": "decision",
+      "status": "settled",
+      "content": "A bullet-form definition.** Body text after the wrapper closes.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 21
+      },
+      "provenance": "defined",
+      "slug": "a-bullet-form-definition"
+    },
+    {
+      "id": "FX-Q-01",
+      "type": "question",
+      "status": "open",
+      "content": "A bare paragraph question, open on capture.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 25
+      },
+      "provenance": "defined",
+      "slug": "a-bare-paragraph-question"
+    },
+    {
+      "id": "FX-Q-02",
+      "type": "question",
+      "status": "open",
+      "content": "A mid-paragraph mention of FX-Q-02 that no structured form defines becomes a",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 29
+      },
+      "provenance": "cited",
+      "slug": "a-mid-paragraph-mention-of-fx-q-02-that-no"
+    }
+  ],
+  "forward_references": [],
+  "near_miss_definitions": []
+}

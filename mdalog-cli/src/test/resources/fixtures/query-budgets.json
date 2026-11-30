@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "note": "Query-cost budgets: one argv and one byte ceiling (max_bytes) per query form, run by QueryBudgetTest and NamedQueryBudgetTest over the checked-in fixture index. max_bytes is a human-set ceiling and is never raised to make a red test green without a recorded reason.",
+  "contract": {
+    "status": "frozen",
+    "binds": "byte ceilings (max_bytes) and output shapes; never exact bytes",
+    "list_summary_keys": [
+      "id",
+      "type",
+      "status",
+      "slug",
+      "source"
+    ],
+    "list_summary_optional_keys": [
+      "superseded_by",
+      "resolved_by",
+      "name"
+    ],
+    "source_shape": "<file>:<line> string on list forms; {file,line} object under --full and on by-id",
+    "widening_flags": [
+      "--full",
+      "--links",
+      "--count",
+      "--ids"
+    ]
+  },
+  "scan_baseline": {
+    "path": "docs/log.md",
+    "why": "The artifact the mdalog exists to stop agents reading. Every agent-facing form must return less than this, or `query, don't scan` is false.",
+    "bytes": 94577
+  },
+  "forms": [
+    {
+      "form": "graphs",
+      "argv": [
+        "graphs"
+      ],
+      "max_bytes": 4096,
+      "measured_bytes": 982
+    },
+    {
+      "form": "by-id D-164",
+      "argv": [
+        "by-id",
+        "D-164"
+      ],
+      "max_bytes": 8192,
+      "measured_bytes": 2672
+    },
+    {
+      "form": "by-type decision",
+      "argv": [
+        "by-type",
+        "decision"
+      ],
+      "max_bytes": 65536,
+      "measured_bytes": 48916
+    },
+    {
+      "form": "by-status open",
+      "argv": [
+        "by-status",
+        "open"
+      ],
+      "max_bytes": 32768,
+      "measured_bytes": 12144
+    },
+    {
+      "form": "referencing D-164",
+      "argv": [
+        "referencing",
+        "D-164"
+      ],
+      "max_bytes": 16384,
+      "measured_bytes": 1617
+    },
+    {
+      "form": "referenced-by D-59",
+      "argv": [
+        "referenced-by",
+        "D-59"
+      ],
+      "max_bytes": 16384,
+      "measured_bytes": 214
+    },
+    {
+      "form": "relationships D-164",
+      "argv": [
+        "relationships",
+        "D-164"
+      ],
+      "max_bytes": 8192,
+      "measured_bytes": 716
+    },
+    {
+      "form": "relating-to D-59",
+      "argv": [
+        "relating-to",
+        "D-59"
+      ],
+      "max_bytes": 16384,
+      "measured_bytes": 1162
+    },
+    {
+      "form": "entries.by-status",
+      "argv": [
+        "entries.by-status",
+        "status=open"
+      ],
+      "max_bytes": 32768,
+      "measured_bytes": 9172
+    },
+    {
+      "form": "entries.by-tag",
+      "argv": [
+        "entries.by-tag",
+        "tag=none"
+      ],
+      "max_bytes": 16384,
+      "measured_bytes": 104
+    },
+    {
+      "form": "entries.by-type",
+      "argv": [
+        "entries.by-type",
+        "type=decision"
+      ],
+      "max_bytes": 65536,
+      "measured_bytes": 36350
+    },
+    {
+      "form": "entries.derives-from-chain",
+      "argv": [
+        "entries.derives-from-chain",
+        "id=D-164"
+      ],
+      "max_bytes": 8192,
+      "measured_bytes": 460
+    },
+    {
+      "form": "entries.occurrences-of",
+      "argv": [
+        "entries.occurrences-of",
+        "id=D-164"
+      ],
+      "max_bytes": 16384,
+      "measured_bytes": 112
+    },
+    {
+      "form": "entries.open-questions",
+      "argv": [
+        "entries.open-questions"
+      ],
+      "max_bytes": 32768,
+      "measured_bytes": 9335
+    },
+    {
+      "form": "entries.references-of",
+      "argv": [
+        "entries.references-of",
+        "id=D-164"
+      ],
+      "max_bytes": 16384,
+      "measured_bytes": 852
+    },
+    {
+      "form": "entries.retractions",
+      "argv": [
+        "entries.retractions"
+      ],
+      "max_bytes": 16384,
+      "measured_bytes": 3252
+    },
+    {
+      "form": "entries.supersession-chain",
+      "argv": [
+        "entries.supersession-chain",
+        "id=D-04"
+      ],
+      "max_bytes": 8192,
+      "measured_bytes": 273
+    },
+    {
+      "form": "clusters.get",
+      "argv": [
+        "clusters.get",
+        "id=none"
+      ],
+      "max_bytes": 8192,
+      "measured_bytes": 205
+    },
+    {
+      "form": "clusters.list",
+      "argv": [
+        "clusters.list"
+      ],
+      "max_bytes": 16384,
+      "measured_bytes": 96
+    },
+    {
+      "form": "clusters.members",
+      "argv": [
+        "clusters.members",
+        "id=none"
+      ],
+      "max_bytes": 16384,
+      "measured_bytes": 265
+    },
+    {
+      "form": "clusters.of-entry",
+      "argv": [
+        "clusters.of-entry",
+        "id=D-164"
+      ],
+      "max_bytes": 8192,
+      "measured_bytes": 249
+    }
+  ],
+  "bulk_export_exemptions": [
+    {
+      "form": "--full (any form)",
+      "why": "Explicit opt-in widening: a caller that bulk-loads whole entries passes --full and states the intent at the call site."
+    },
+    {
+      "form": "--links (any OTHER list form)",
+      "why": "Opt-in edge decoration. Multiplies rows by their out-links by design; the default keeps list scans lean. `by-type decision --links` has its own ceiling in documented_exceptions[]."
+    }
+  ],
+  "documented_exceptions": [
+    {
+      "form": "by-type decision --links",
+      "argv": [
+        "by-type",
+        "decision",
+        "--links"
+      ],
+      "max_bytes": 131072,
+      "measured_bytes": 117021,
+      "exceeds_scan_baseline": true,
+      "derivation": "Next power of two above the size measured on an index of 250 decision entries with out-link decoration. Not held below scan_baseline.bytes like forms[] entries: this form multiplies every decision row by its out-links by design.",
+      "why": "A documented form with its own tracked budget, so a regression is caught instead of riding the generic --links exemption."
+    }
+  ]
+}

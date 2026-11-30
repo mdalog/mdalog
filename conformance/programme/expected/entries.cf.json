@@ -1,0 +1,191 @@
+{
+  "graph": "research-cf",
+  "source_files": [
+    "docs/research-programmes/fixture/log.md",
+    "docs/research-programmes/fixture/log/programme-wf.md"
+  ],
+  "counts": {
+    "total": 14,
+    "decision": 8,
+    "question": 2,
+    "finding": 1,
+    "thesis": 1,
+    "observation": 1,
+    "principle": 1
+  },
+  "entries": [
+    {
+      "id": "CF-D-01",
+      "type": "decision",
+      "status": "settled",
+      "content": "A table-cell definition that cites the sdlc decision D-01 across graphs.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 17
+      },
+      "provenance": "defined",
+      "slug": "a-table-cell-definition-that-cites-the-sdlc-decision-d",
+      "references": [
+        "D-01"
+      ]
+    },
+    {
+      "id": "CF-D-02",
+      "type": "decision",
+      "status": "settled",
+      "content": "A typed edge in a fourth cell yields no relationship here.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 18
+      },
+      "provenance": "defined",
+      "slug": "a-typed-edge-in-a-fourth-cell-yields-no-relationship"
+    },
+    {
+      "id": "CF-D-03",
+      "type": "decision",
+      "status": "settled",
+      "content": "The retired underscore spelling, likewise nothing.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 19
+      },
+      "provenance": "defined",
+      "slug": "the-retired-underscore-spelling"
+    },
+    {
+      "id": "CF-D-04",
+      "type": "decision",
+      "status": "settled",
+      "content": "A well-formed retraction, likewise nothing.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 20
+      },
+      "provenance": "defined",
+      "slug": "a-well-formed-retraction"
+    },
+    {
+      "id": "CF-D-05",
+      "type": "decision",
+      "status": "settled",
+      "content": "A malformed retraction, likewise nothing.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 21
+      },
+      "provenance": "defined",
+      "slug": "a-malformed-retraction"
+    },
+    {
+      "id": "CF-D-06",
+      "type": "decision",
+      "status": "settled",
+      "content": "A heading-form definition",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 25
+      },
+      "provenance": "defined",
+      "slug": "a-heading-form-definition"
+    },
+    {
+      "id": "CF-D-07",
+      "type": "decision",
+      "status": "settled",
+      "content": "A bullet-form definition.** Body text after the wrapper closes.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 31
+      },
+      "provenance": "defined",
+      "slug": "a-bullet-form-definition"
+    },
+    {
+      "id": "CF-D-20",
+      "type": "decision",
+      "status": "settled",
+      "content": "A decision declared in a programme shard.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log/programme-wf.md",
+        "line": 8
+      },
+      "provenance": "defined",
+      "slug": "a-decision-declared-in-a-programme-shard"
+    },
+    {
+      "id": "CF-F-01",
+      "type": "finding",
+      "status": "settled",
+      "content": "A finding in a programme graph.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 41
+      },
+      "provenance": "defined",
+      "slug": "a-finding-in-a-programme-graph"
+    },
+    {
+      "id": "CF-O-01",
+      "type": "observation",
+      "status": "settled",
+      "content": "An observation in a programme graph.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 42
+      },
+      "provenance": "defined",
+      "slug": "an-observation-in-a-programme-graph"
+    },
+    {
+      "id": "CF-P-01",
+      "type": "principle",
+      "status": "settled",
+      "content": "A principle in a programme graph.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 44
+      },
+      "provenance": "defined",
+      "slug": "a-principle-in-a-programme-graph"
+    },
+    {
+      "id": "CF-Q-01",
+      "type": "question",
+      "status": "open",
+      "content": "A bare paragraph question, open on capture.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 35
+      },
+      "provenance": "defined",
+      "slug": "a-bare-paragraph-question"
+    },
+    {
+      "id": "CF-Q-02",
+      "type": "question",
+      "status": "open",
+      "content": "A mid-paragraph mention of CF-Q-02 that no structured form defines becomes a",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 48
+      },
+      "provenance": "cited",
+      "slug": "a-mid-paragraph-mention-of-cf-q-02-that-no"
+    },
+    {
+      "id": "CF-T-01",
+      "type": "thesis",
+      "status": "settled",
+      "content": "A thesis in a programme graph.",
+      "source": {
+        "file": "docs/research-programmes/fixture/log.md",
+        "line": 43
+      },
+      "provenance": "defined",
+      "slug": "a-thesis-in-a-programme-graph"
+    }
+  ],
+  "forward_references": [],
+  "near_miss_definitions": []
+}

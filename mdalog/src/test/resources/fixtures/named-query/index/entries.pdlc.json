@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-09-10T00:00:00Z",
+  "graph": "pdlc",
+  "entries": [
+    {
+      "id": "PD-D-01",
+      "type": "decision",
+      "status": "settled",
+      "slug": "pdlc-first",
+      "content": "PDLC first.",
+      "source": {
+        "file": "docs/pdlc.md",
+        "line": 3
+      },
+      "identity": "entry_0000000000c1"
+    },
+    {
+      "id": "PD-D-02",
+      "type": "decision",
+      "status": "reversed",
+      "slug": "pdlc-superseded",
+      "content": "PDLC superseded.",
+      "source": {
+        "file": "docs/pdlc.md",
+        "line": 4
+      },
+      "superseded_by": "PD-D-03"
+    },
+    {
+      "id": "PD-D-03",
+      "type": "decision",
+      "status": "settled",
+      "slug": "pdlc-successor",
+      "content": "PDLC successor.",
+      "source": {
+        "file": "docs/pdlc.md",
+        "line": 5
+      },
+      "relationships": [
+        {
+          "type": "supersedes",
+          "target": "PD-D-02"
+        }
+      ]
+    },
+    {
+      "id": "PD-D-04",
+      "type": "decision",
+      "status": "reversed",
+      "slug": "pdlc-retracted",
+      "content": "Retracted by its author.",
+      "source": {
+        "file": "docs/pdlc.md",
+        "line": 6
+      },
+      "retraction_note": "the claim did not hold"
+    },
+    {
+      "id": "PD-Q-01",
+      "type": "question",
+      "status": "open",
+      "slug": "pdlc-question",
+      "content": "PDLC open question.",
+      "source": {
+        "file": "docs/pdlc.md",
+        "line": 7
+      }
+    }
+  ]
+}

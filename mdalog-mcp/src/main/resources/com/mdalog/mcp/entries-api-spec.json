@@ -1,0 +1,616 @@
+{
+  "note": "The mdalog MCP contract: version, idempotency window, argument schema and result schema of every entries.* operation. The server validates each request and each result against this file.",
+  "jsonSchemaDialect": "http://json-schema.org/draft-07/schema#",
+  "capability": "entries",
+  "ops": {
+    "entries.add": {
+      "version": 1,
+      "publishes": [
+        "entries/graph"
+      ],
+      "idempotencyMs": 600000,
+      "args": {
+        "type": "object",
+        "properties": {
+          "workflow_id": {
+            "type": "string",
+            "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*-[0-9A-HJKMNP-TV-Z]{6}|[0-9A-HJKMNP-TV-Z]{26})$",
+            "description": "Workflow id scoping the call \u2014 compound `<slug>-<ULID6>` or a bare 26-char ULID."
+          },
+          "graph": {
+            "type": "string",
+            "enum": [
+              "sdlc",
+              "pdlc"
+            ],
+            "description": "Lifecycle graph to write: `sdlc` (server default when omitted) or `pdlc` (mints PD-* ids)."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "decision",
+              "principle",
+              "question",
+              "finding",
+              "thesis",
+              "observation",
+              "hypothesis",
+              "risk",
+              "unsorted"
+            ],
+            "description": "Entry type to mint; hypothesis/risk/unsorted are valid only with `graph: \"pdlc\"`."
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Entry content \u2014 a single append-only row; newlines are rejected."
+          },
+          "section": {
+            "type": "string",
+            "description": "Optional log-shard section heading the row is appended under."
+          },
+          "relationships": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "implements",
+                    "derived-from",
+                    "supports",
+                    "contradicts",
+                    "references",
+                    "superseded-by",
+                    "supersedes",
+                    "anchor",
+                    "amends",
+                    "refines",
+                    "retracts",
+                    "closes",
+                    "resolves"
+                  ],
+                  "description": "Edge type of the relationship from the new entry to the target."
+                },
+                "target": {
+                  "type": "string",
+                  "pattern": "^(?:PD-[DHFRQPU]-\\d+|[DPQFTO]-\\d+|entry_[0-9a-f]{12})$",
+                  "description": "Edge-target entry id \u2014 SDLC (`D-12`) or PDLC (`PD-D-3`)."
+                }
+              },
+              "required": [
+                "type",
+                "target"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Typed edges from the new entry to existing entries. Omit for an unlinked entry."
+          }
+        },
+        "required": [
+          "workflow_id",
+          "type",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(?:PD-[DHFRQPU]-\\d+|[DPQFTO]-\\d+|entry_[0-9a-f]{12})$",
+            "description": "The minted entry id \u2014 SDLC (e.g. \"D-12\") or PDLC (\"PD-D-3\") depending on `graph`."
+          },
+          "intent_id": {
+            "type": "string",
+            "description": "Id of the recorded write intent (replay/audit handle)."
+          },
+          "status": {
+            "type": "string",
+            "const": "committed",
+            "description": "Always \"committed\" \u2014 the row is durably appended when the op returns."
+          }
+        },
+        "required": [
+          "id",
+          "intent_id",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries.ask": {
+      "version": 1,
+      "publishes": [],
+      "idempotencyMs": 0,
+      "args": {
+        "type": "object",
+        "properties": {
+          "workflow_id": {
+            "type": "string",
+            "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*-[0-9A-HJKMNP-TV-Z]{6}|[0-9A-HJKMNP-TV-Z]{26})$",
+            "description": "Workflow id scoping the call \u2014 compound `<slug>-<ULID6>` or a bare 26-char ULID."
+          },
+          "graph": {
+            "type": "string",
+            "enum": [
+              "sdlc",
+              "pdlc"
+            ],
+            "description": "Lifecycle graph to ground the answer in: `sdlc` (server default when omitted) or `pdlc`."
+          },
+          "entry_id": {
+            "type": "string",
+            "pattern": "^(?:PD-[DHFRQPU]-\\d+|[DPQFTO]-\\d+|entry_[0-9a-f]{12})$",
+            "description": "The entry the question is scoped to; its neighbourhood forms the grounding pack."
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Free-text question about the entry, 1\u20132000 chars."
+          }
+        },
+        "required": [
+          "workflow_id",
+          "entry_id",
+          "question"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "description": "One-line grounded answer; may embed [ENTRY-ID] tokens rendered as clickable citations."
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:PD-[DHFRQPU]-\\d+|[DPQFTO]-\\d+|entry_[0-9a-f]{12})$"
+            },
+            "description": "Entry ids the answer is grounded in \u2014 the only citable ids (SDLC `D-12` or PDLC `PD-D-3`). Empty array when no grounded rows support an answer."
+          },
+          "bandLabel": {
+            "type": "string",
+            "description": "Honest provenance/band label for the grounding (e.g. \"typed edges + reverse refs\")."
+          },
+          "empty": {
+            "type": "boolean",
+            "description": "True when the answer is an honest-empty result (no grounded rows found)."
+          },
+          "error": {
+            "type": "string",
+            "description": "Set only when the agent could not answer."
+          }
+        },
+        "required": [
+          "answer",
+          "citations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries.commit_bundle": {
+      "version": 1,
+      "publishes": [
+        "entries/graph"
+      ],
+      "idempotencyMs": 600000,
+      "args": {
+        "type": "object",
+        "properties": {
+          "workflow_id": {
+            "type": "string",
+            "pattern": "^(?:[a-z0-9]+(?:-[a-z0-9]+)*-[0-9A-HJKMNP-TV-Z]{6}|[0-9A-HJKMNP-TV-Z]{26})$",
+            "description": "Workflow id scoping the call \u2014 compound `<slug>-<ULID6>` or a bare 26-char ULID."
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "decision",
+                    "principle",
+                    "question",
+                    "finding",
+                    "thesis",
+                    "observation"
+                  ],
+                  "description": "SDLC entry type to mint for this spec."
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Entry content \u2014 a single append-only row; newlines are rejected."
+                },
+                "section": {
+                  "type": "string",
+                  "description": "Optional log-shard section heading the row is appended under."
+                },
+                "relationships": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "implements",
+                          "derived-from",
+                          "supports",
+                          "contradicts",
+                          "references",
+                          "superseded-by",
+                          "supersedes",
+                          "anchor",
+                          "amends",
+                          "refines",
+                          "retracts",
+                          "closes",
+                          "resolves"
+                        ],
+                        "description": "Edge type of the relationship from this entry to the target."
+                      },
+                      "target": {
+                        "type": "string",
+                        "pattern": "^(?:(?:[DPQFTO]-\\d+|entry_[0-9a-f]{12})|#\\d+)$",
+                        "description": "Edge target: canonical SDLC entry id (\"D-12\" or \"entry_3588998fc3ed\") or 1-indexed sibling placeholder \"#N\" resolving to the Nth spec in this bundle."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "target"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Typed edges from this entry to existing entries or bundle siblings."
+                }
+              },
+              "required": [
+                "type",
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "description": "Ordered entry specs committed atomically (single mutex; rolls back on failure)."
+          }
+        },
+        "required": [
+          "workflow_id",
+          "entries"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "committed",
+            "description": "Always \"committed\" \u2014 the whole bundle landed atomically."
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^(?:[DPQFTO]-\\d+|entry_[0-9a-f]{12})$",
+                  "description": "SDLC entry id this spec was written under \u2014 a content-address (\"entry_3588998fc3ed\"). The `D-NN` alias is assigned at landing, not here."
+                },
+                "intent_id": {
+                  "type": "string",
+                  "description": "Write-intent id recorded for this row."
+                }
+              },
+              "required": [
+                "id",
+                "intent_id"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Minted ids, one per spec, in spec order."
+          }
+        },
+        "required": [
+          "status",
+          "entries"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries.fold": {
+      "version": 1,
+      "publishes": [],
+      "idempotencyMs": 0,
+      "args": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string",
+            "pattern": "^(?:[DPQFTO]-\\d+|entry_[0-9a-f]{12})$",
+            "description": "SDLC entry id the fold starts from \u2014 a number (\"D-12\") or a content-address (\"entry_3588998fc3ed\")."
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Traversal depth 0\u20135; server default 2. Depth 0 returns only the root node."
+          }
+        },
+        "required": [
+          "root"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string",
+            "description": "Echo of the requested root entry id."
+          },
+          "depth": {
+            "type": "number",
+            "description": "The traversal depth actually used."
+          },
+          "found": {
+            "type": "boolean",
+            "description": "False when the root id does not exist \u2014 nodes/edges are then empty."
+          },
+          "nodes": {
+            "type": "array",
+            "items": {},
+            "description": "Entries visited within `depth` steps of the root, root included. Empty array when the root was not found."
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "description": "Source entry id of the edge (original direction preserved)."
+                },
+                "to": {
+                  "type": "string",
+                  "description": "Target entry id of the edge."
+                },
+                "type": {
+                  "type": "string",
+                  "description": "Edge type (e.g. \"derived-from\"); legacy references-list edges emit \"references\"."
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Connecting edges, deduplicated by (from, to, type), original direction preserved. Empty array at depth 0 or when the root was not found."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when the depth limit cut off at least one further neighbour."
+          }
+        },
+        "required": [
+          "root",
+          "depth",
+          "found",
+          "nodes",
+          "edges",
+          "truncated"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries.occurrences": {
+      "version": 1,
+      "publishes": [],
+      "idempotencyMs": 0,
+      "args": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(?:[DPQFTO]-\\d+|entry_[0-9a-f]{12})$",
+            "description": "SDLC entry id to grep for repo-wide \u2014 a number (\"D-12\") or a content-address (\"entry_3588998fc3ed\")."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    "entries.query": {
+      "version": 1,
+      "publishes": [],
+      "idempotencyMs": 0,
+      "args": {
+        "type": "object",
+        "properties": {
+          "subcommand": {
+            "type": "string",
+            "enum": [
+              "by-id",
+              "by-type",
+              "by-status",
+              "referencing",
+              "referenced-by",
+              "relationships",
+              "relating-to"
+            ],
+            "description": "Mode A: which store lookup to run. Exactly one of `subcommand` or `name` must be set."
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^(?:PD-[DHFRQPU]-\\d+|[DPQFTO]-\\d+|entry_[0-9a-f]{12})$",
+            "description": "Target entry id \u2014 SDLC (`D-12`) or PDLC (`PD-D-3`). Required by the id-scoped subcommands."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "decision",
+              "principle",
+              "question",
+              "finding",
+              "thesis",
+              "observation",
+              "hypothesis",
+              "risk",
+              "unsorted"
+            ],
+            "description": "Entry-type filter for `by-type` (SDLC types plus PDLC-only hypothesis/risk/unsorted)."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status filter for `by-status` (e.g. \"open\", \"resolved\")."
+          },
+          "edge_type": {
+            "type": "string",
+            "enum": [
+              "implements",
+              "derived-from",
+              "supports",
+              "contradicts",
+              "references",
+              "superseded-by",
+              "supersedes",
+              "anchor",
+              "amends",
+              "refines",
+              "retracts",
+              "closes",
+              "resolves"
+            ],
+            "description": "Optional edge-type filter for `relating-to`; omit to match every edge type."
+          },
+          "graph": {
+            "type": "string",
+            "enum": [
+              "sdlc",
+              "pdlc"
+            ],
+            "description": "Lifecycle graph to read: `sdlc` (server default when omitted) or `pdlc`."
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$",
+            "description": "Mode B: named query `<group>.<query-name>` from the catalogue. Exactly one of `subcommand` or `name` must be set."
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "String parameters passed through to the named query."
+          }
+        },
+        "additionalProperties": false
+      },
+      "result": {}
+    },
+    "entries.referenced_in": {
+      "version": 1,
+      "publishes": [],
+      "idempotencyMs": 0,
+      "args": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Repo-relative paths to scan; each must resolve inside the repo root."
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional git tree-ish; when set, files are read as of that ref, not the working tree."
+          }
+        },
+        "required": [
+          "paths"
+        ],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "entry_id": {
+                  "type": "string",
+                  "description": "Entry id cited on the matched line (e.g. \"D-12\")."
+                },
+                "path": {
+                  "type": "string",
+                  "description": "Repo-relative path of the file containing the reference."
+                },
+                "line": {
+                  "type": "number",
+                  "description": "1-based line number of the match."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Text of the matched line."
+                },
+                "surface": {
+                  "type": "string",
+                  "description": "Path classification of the hit: doc | code | test | conv | obs | other."
+                },
+                "resolves": {
+                  "type": "boolean",
+                  "description": "True when the cited id resolves to an existing entry in the live graph."
+                }
+              },
+              "required": [
+                "entry_id",
+                "path",
+                "line",
+                "text",
+                "surface"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Every entry reference found, flat. Empty array when the paths cite no entries."
+          },
+          "by_path": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/ops/entries.referenced_in/result/properties/refs/items"
+              }
+            },
+            "description": "The same refs grouped by repo-relative scanned path."
+          }
+        },
+        "required": [
+          "refs",
+          "by_path"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

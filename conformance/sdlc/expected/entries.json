@@ -1,0 +1,1231 @@
+{
+  "source_files": [
+    "docs/sdlc-design.md",
+    "docs/tech-spec.md",
+    "docs/log.md",
+    "docs/log/conformance-wf.md"
+  ],
+  "counts": {
+    "decision": 46,
+    "finding": 2,
+    "observation": 1,
+    "principle": 9,
+    "question": 5,
+    "thesis": 1,
+    "total": 64
+  },
+  "entries": [
+    {
+      "id": "D-01",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-plain-decision-with-no-edge-cell-at-all",
+      "content": "A plain decision with no edge cell at all.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 22
+      },
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-25",
+          "amended_by": "D-28"
+        }
+      ]
+    },
+    {
+      "id": "D-02",
+      "type": "decision",
+      "status": "settled",
+      "slug": "implements-a-principle",
+      "content": "Implements a principle.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 23
+      },
+      "references": [
+        "P-01"
+      ],
+      "relationships": [
+        {
+          "type": "implements",
+          "target": "P-01"
+        }
+      ]
+    },
+    {
+      "id": "D-03",
+      "type": "decision",
+      "status": "settled",
+      "slug": "derived-from-an-earlier-decision",
+      "content": "Derived from an earlier decision.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 24
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-04",
+      "type": "decision",
+      "status": "settled",
+      "slug": "supports-an-earlier-decision",
+      "content": "Supports an earlier decision.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 25
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-05",
+      "type": "decision",
+      "status": "settled",
+      "slug": "contradicts-an-earlier-decision",
+      "content": "Contradicts an earlier decision.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 26
+      },
+      "references": [
+        "D-02"
+      ],
+      "relationships": [
+        {
+          "type": "contradicts",
+          "target": "D-02"
+        }
+      ]
+    },
+    {
+      "id": "D-06",
+      "type": "decision",
+      "status": "settled",
+      "slug": "references-a-sibling",
+      "content": "References a sibling.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 27
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "references",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-07",
+      "type": "decision",
+      "status": "settled",
+      "slug": "carries-the-derived-superseded-by-direction",
+      "content": "Carries the derived superseded-by direction, kept for round-trip parsing.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 28
+      },
+      "references": [
+        "D-08"
+      ],
+      "relationships": [
+        {
+          "type": "superseded-by",
+          "target": "D-08"
+        }
+      ]
+    },
+    {
+      "id": "D-08",
+      "type": "decision",
+      "status": "settled",
+      "slug": "anchors-to-a-principle-specified-since-v1",
+      "content": "Anchors to a principle — specified since v1, zero authored edges in the live corpus.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 29
+      },
+      "references": [
+        "P-02"
+      ],
+      "relationships": [
+        {
+          "type": "anchor",
+          "target": "P-02"
+        }
+      ]
+    },
+    {
+      "id": "D-09",
+      "type": "decision",
+      "status": "settled",
+      "slug": "refines-an-earlier-decision-without-reversing-it",
+      "content": "Refines an earlier decision without reversing it.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 30
+      },
+      "references": [
+        "D-03"
+      ],
+      "relationships": [
+        {
+          "type": "refines",
+          "target": "D-03"
+        }
+      ]
+    },
+    {
+      "id": "D-10",
+      "type": "decision",
+      "status": "settled",
+      "slug": "closes-a-question-for-navigable-provenance-only",
+      "content": "Closes a question for navigable provenance only, driving no status transition.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 31
+      },
+      "references": [
+        "Q-02"
+      ],
+      "relationships": [
+        {
+          "type": "closes",
+          "target": "Q-02"
+        }
+      ]
+    },
+    {
+      "id": "D-11",
+      "type": "decision",
+      "status": "settled",
+      "slug": "relates-to-an-earlier-decision",
+      "content": "Relates to an earlier decision.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 40
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "relates-to",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-12",
+      "type": "decision",
+      "status": "settled",
+      "slug": "blocks-an-earlier-decision",
+      "content": "Blocks an earlier decision.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 41
+      },
+      "references": [
+        "D-11"
+      ],
+      "relationships": [
+        {
+          "type": "blocks",
+          "target": "D-11"
+        }
+      ]
+    },
+    {
+      "id": "D-13",
+      "type": "decision",
+      "status": "settled",
+      "slug": "composes-two-earlier-decisions",
+      "content": "Composes two earlier decisions.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 42
+      },
+      "references": [
+        "D-01",
+        "D-02"
+      ],
+      "relationships": [
+        {
+          "type": "composes",
+          "target": "D-01"
+        },
+        {
+          "type": "composes",
+          "target": "D-02"
+        }
+      ]
+    },
+    {
+      "id": "D-14",
+      "type": "decision",
+      "status": "settled",
+      "slug": "generalises-an-earlier-decision",
+      "content": "Generalises an earlier decision.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 43
+      },
+      "references": [
+        "D-09"
+      ],
+      "relationships": [
+        {
+          "type": "generalises",
+          "target": "D-09"
+        }
+      ]
+    },
+    {
+      "id": "D-15",
+      "type": "decision",
+      "status": "settled",
+      "slug": "three-edges-of-three-types-in-one-cell",
+      "content": "Three edges of three types in one cell, order preserved.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 49
+      },
+      "references": [
+        "D-01",
+        "D-02",
+        "D-03"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-01"
+        },
+        {
+          "type": "contradicts",
+          "target": "D-02"
+        },
+        {
+          "type": "refines",
+          "target": "D-03"
+        }
+      ]
+    },
+    {
+      "id": "D-16",
+      "type": "decision",
+      "status": "settled",
+      "slug": "the-same-type-twice-to-two-different-targets",
+      "content": "The same type twice to two different targets.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 50
+      },
+      "references": [
+        "D-01",
+        "D-02"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        },
+        {
+          "type": "derived-from",
+          "target": "D-02"
+        }
+      ]
+    },
+    {
+      "id": "D-17",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-cross-graph-reference-into-a-prefixed-graph-s-id",
+      "content": "A cross-graph reference into a prefixed graph's id space.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 51
+      },
+      "references": [
+        "PD-D-06"
+      ],
+      "relationships": [
+        {
+          "type": "references",
+          "target": "PD-D-06"
+        }
+      ]
+    },
+    {
+      "id": "D-18",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-forward-reference-to-an-id-no-row-in-this",
+      "content": "A forward reference to an id no row in this corpus ever defines.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 52
+      },
+      "references": [
+        "D-99"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-99"
+        }
+      ]
+    },
+    {
+      "id": "D-19",
+      "type": "decision",
+      "status": "settled",
+      "slug": "the-retired-underscore-spelling-alone-yields-no-edge",
+      "content": "The retired underscore spelling alone yields no edge.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 62
+      },
+      "references": [
+        "D-01"
+      ]
+    },
+    {
+      "id": "D-20",
+      "type": "decision",
+      "status": "settled",
+      "slug": "the-retired-spelling-beside-a-valid-edge-drops-only-itself",
+      "content": "The retired spelling beside a valid edge drops only itself.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 63
+      },
+      "references": [
+        "D-01",
+        "D-02"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-02"
+        }
+      ]
+    },
+    {
+      "id": "D-21",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-well-formed-type-outside-the-declared-vocabulary-is-still",
+      "content": "A well-formed type outside the declared vocabulary is still an edge.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 64
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "invented-type",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-22",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-type-with-no-parenthesised-target-is-prose",
+      "content": "A type with no parenthesised target is prose.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 65
+      },
+      "references": [
+        "D-01"
+      ]
+    },
+    {
+      "id": "D-23",
+      "type": "decision",
+      "status": "settled",
+      "slug": "an-empty-target-is-prose",
+      "content": "An empty target is prose.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 66
+      }
+    },
+    {
+      "id": "D-24",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-target-that-is-not-an-id-is-prose",
+      "content": "A target that is not an id is prose.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 67
+      }
+    },
+    {
+      "id": "D-25",
+      "type": "decision",
+      "status": "settled",
+      "slug": "resolves-an-open-question",
+      "content": "Resolves an open question, flipping its status and recording resolved_by.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 82
+      },
+      "references": [
+        "Q-01"
+      ],
+      "relationships": [
+        {
+          "type": "resolves",
+          "target": "Q-01"
+        }
+      ]
+    },
+    {
+      "id": "D-26",
+      "type": "decision",
+      "status": "reversed",
+      "slug": "a-decision-a-later-row-supersedes",
+      "content": "A decision a later row supersedes.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 83
+      },
+      "superseded_by": "D-27"
+    },
+    {
+      "id": "D-27",
+      "type": "decision",
+      "status": "settled",
+      "slug": "supersedes-an-earlier-decision",
+      "content": "Supersedes an earlier decision.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 84
+      },
+      "references": [
+        "D-26"
+      ],
+      "relationships": [
+        {
+          "type": "supersedes",
+          "target": "D-26"
+        }
+      ]
+    },
+    {
+      "id": "D-28",
+      "type": "decision",
+      "status": "settled",
+      "slug": "an-amendment-onto-d-01-whose-other-edges-fold-onto",
+      "content": "An amendment onto D-01 whose other edges fold onto the target.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 85
+      },
+      "references": [
+        "D-01",
+        "D-25"
+      ],
+      "relationships": [
+        {
+          "type": "amends",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-29",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-decision-whose-supersession-a-later-retraction-tombstones",
+      "content": "A decision whose supersession a later retraction tombstones.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 86
+      }
+    },
+    {
+      "id": "D-30",
+      "type": "decision",
+      "status": "settled",
+      "slug": "declares-a-supersession-that-d-31-retracts",
+      "content": "Declares a supersession that D-31 retracts.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 87
+      },
+      "references": [
+        "D-31",
+        "D-29"
+      ],
+      "relationships": [
+        {
+          "type": "supersedes",
+          "target": "D-29"
+        }
+      ]
+    },
+    {
+      "id": "D-31",
+      "type": "decision",
+      "status": "settled",
+      "slug": "retracts-the-d-30-supersession",
+      "content": "Retracts the D-30 supersession, so D-29 keeps its own status.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 88
+      },
+      "references": [
+        "D-30",
+        "D-29"
+      ],
+      "relationships": [
+        {
+          "type": "retracts",
+          "entry": "D-30",
+          "edge_type": "supersedes",
+          "target": "D-29"
+        }
+      ]
+    },
+    {
+      "id": "D-32",
+      "type": "decision",
+      "status": "settled",
+      "slug": "two-arguments-instead-of-three",
+      "content": "Two arguments instead of three.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 99
+      },
+      "references": [
+        "D-30"
+      ]
+    },
+    {
+      "id": "D-33",
+      "type": "decision",
+      "status": "settled",
+      "slug": "four-arguments-instead-of-three",
+      "content": "Four arguments instead of three.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 100
+      },
+      "references": [
+        "D-30",
+        "D-29"
+      ]
+    },
+    {
+      "id": "D-34",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-first-argument-that-is-not-an-id",
+      "content": "A first argument that is not an id.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 101
+      },
+      "references": [
+        "D-29"
+      ]
+    },
+    {
+      "id": "D-35",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-third-argument-that-is-not-an-id",
+      "content": "A third argument that is not an id.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 102
+      },
+      "references": [
+        "D-30"
+      ]
+    },
+    {
+      "id": "D-36",
+      "type": "decision",
+      "status": "settled",
+      "slug": "an-underscore-spelled-type-inside-the-triple",
+      "content": "An underscore-spelled type inside the triple.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 103
+      },
+      "references": [
+        "D-30",
+        "D-29"
+      ]
+    },
+    {
+      "id": "D-37",
+      "type": "decision",
+      "status": "settled",
+      "slug": "an-unclosed-retraction-swallows-the-rest-of-the-cell",
+      "content": "An unclosed retraction swallows the rest of the cell.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 104
+      },
+      "references": [
+        "D-30",
+        "D-29",
+        "D-01"
+      ]
+    },
+    {
+      "id": "D-38",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-malformed-triple-beside-a-well-formed-edge",
+      "content": "A malformed triple beside a well-formed edge, which survives.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 105
+      },
+      "references": [
+        "D-30",
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-39",
+      "type": "decision",
+      "status": "settled",
+      "slug": "two-well-formed-retractions-in-one-cell",
+      "content": "Two well-formed retractions in one cell, in order.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 106
+      },
+      "references": [
+        "D-30",
+        "D-29",
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "retracts",
+          "entry": "D-30",
+          "edge_type": "supersedes",
+          "target": "D-29"
+        },
+        {
+          "type": "retracts",
+          "entry": "D-30",
+          "edge_type": "refines",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-40",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-bullet-form-definition",
+      "content": "A bullet-form definition.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 113
+      }
+    },
+    {
+      "id": "D-41",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-paragraph-form-definition",
+      "content": "A paragraph-form definition.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 115
+      }
+    },
+    {
+      "id": "D-43",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-decision-whose-content-contains-a-raw-bar-character",
+      "content": "A decision whose content contains a raw | bar character.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 126
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-50",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-decision-declared-in-a-workflow-shard-rather-than-the",
+      "content": "A decision declared in a workflow shard rather than the canonical log.",
+      "source": {
+        "file": "docs/log/conformance-wf.md",
+        "line": 12
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-01"
+        }
+      ],
+      "author": {
+        "workflow_id": "conformance-wf",
+        "workstream_id": "ws-conformance",
+        "agent_role": "architect",
+        "ts": "2026-01-02T03:04:05Z"
+      }
+    },
+    {
+      "id": "D-60",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-single-token-annotation-after-the-id",
+      "content": "A single-token annotation after the id.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 163
+      }
+    },
+    {
+      "id": "F-01",
+      "type": "finding",
+      "status": "settled",
+      "slug": "a-finding",
+      "content": "A finding, the empirical type.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 150
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "F-02",
+      "type": "finding",
+      "status": "settled",
+      "slug": "a-finding-with-no-edges",
+      "content": "A finding with no edges.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 151
+      }
+    },
+    {
+      "id": "O-01",
+      "type": "observation",
+      "status": "settled",
+      "slug": "an-observation",
+      "content": "An observation.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 152
+      },
+      "references": [
+        "F-01"
+      ],
+      "relationships": [
+        {
+          "type": "references",
+          "target": "F-01"
+        }
+      ]
+    },
+    {
+      "id": "P-01",
+      "type": "principle",
+      "status": "settled",
+      "name": "name-alpha",
+      "slug": "name-alpha",
+      "content": "Own-cell backtick name with a bare legacy derived_from cell.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 13
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "P-02",
+      "type": "principle",
+      "status": "settled",
+      "name": "name-beta",
+      "slug": "name-beta",
+      "content": "Own-cell backtick name with a bare legacy list of two ids.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 14
+      },
+      "references": [
+        "D-01",
+        "D-03"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        },
+        {
+          "type": "derived-from",
+          "target": "D-03"
+        }
+      ]
+    },
+    {
+      "id": "P-03",
+      "type": "principle",
+      "status": "settled",
+      "name": "name-gamma",
+      "slug": "name-gamma",
+      "content": "Own-cell backtick name with a typed edge.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 15
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "P-04",
+      "type": "principle",
+      "status": "settled",
+      "name": "name-delta",
+      "slug": "name-delta",
+      "content": "Own-cell backtick name with the retired underscore alias — no edge on either reader.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 16
+      },
+      "references": [
+        "D-01"
+      ]
+    },
+    {
+      "id": "P-05",
+      "type": "principle",
+      "status": "settled",
+      "name": "name-epsilon",
+      "slug": "name-epsilon",
+      "content": "Own-cell backtick name with a bare id list separated by whitespace only.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 17
+      },
+      "references": [
+        "D-01",
+        "D-03"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        },
+        {
+          "type": "derived-from",
+          "target": "D-03"
+        }
+      ]
+    },
+    {
+      "id": "P-06",
+      "type": "principle",
+      "status": "settled",
+      "name": "name-zeta",
+      "slug": "name-zeta",
+      "content": "Own-cell backtick name with an empty derived-from cell.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 18
+      }
+    },
+    {
+      "id": "P-07",
+      "type": "principle",
+      "status": "settled",
+      "name": "name-eta",
+      "slug": "name-eta",
+      "content": "Own-cell backtick name whose typed edge outranks the bare-id fallback.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 19
+      },
+      "references": [
+        "D-01",
+        "D-03"
+      ],
+      "relationships": [
+        {
+          "type": "supports",
+          "target": "D-03"
+        }
+      ]
+    },
+    {
+      "id": "P-08",
+      "type": "principle",
+      "status": "settled",
+      "name": "name-theta",
+      "slug": "name-theta",
+      "content": "architecture",
+      "source": {
+        "file": "docs/tech-spec.md",
+        "line": 11
+      }
+    },
+    {
+      "id": "P-20",
+      "type": "principle",
+      "status": "settled",
+      "name": "corpus-entries-cross-the-ratify-gate",
+      "slug": "corpus-entries-cross-the-ratify-gate",
+      "content": "corpus-entries-cross-the-ratify-gate — Corpus-ingested entries enter only through the ratify gate.",
+      "source": {
+        "file": "docs/log/conformance-wf.md",
+        "line": 8
+      },
+      "references": [
+        "D-01"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        }
+      ],
+      "author": {
+        "workflow_id": "conformance-wf",
+        "workstream_id": "ws-conformance",
+        "agent_role": "architect",
+        "ts": "2026-01-02T03:05:06Z"
+      }
+    },
+    {
+      "id": "Q-01",
+      "type": "question",
+      "status": "resolved",
+      "slug": "an-open-question-a-later-decision-resolves",
+      "content": "An open question a later decision resolves.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 76
+      },
+      "resolved_by": "D-25"
+    },
+    {
+      "id": "Q-02",
+      "type": "question",
+      "status": "open",
+      "slug": "a-question-a-later-decision-closes-for-provenance-only",
+      "content": "A question a later decision closes for provenance only; it stays open.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 77
+      }
+    },
+    {
+      "id": "Q-03",
+      "type": "question",
+      "status": "open",
+      "slug": "a-question-nothing-in-this-corpus-touches",
+      "content": "A question nothing in this corpus touches.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 78
+      }
+    },
+    {
+      "id": "Q-04",
+      "type": "question",
+      "status": "open",
+      "slug": "a-question-declared-in-the-design-doc-rather-than-the",
+      "content": "A question declared in the design doc rather than the log.",
+      "source": {
+        "file": "docs/sdlc-design.md",
+        "line": 25
+      }
+    },
+    {
+      "id": "T-01",
+      "type": "thesis",
+      "status": "settled",
+      "slug": "a-thesis-the-findings-support",
+      "content": "A thesis the findings support.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 153
+      },
+      "references": [
+        "F-01"
+      ],
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "F-01"
+        }
+      ]
+    },
+    {
+      "id": "entry_0123456789ab",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-content-addressed-table-row",
+      "content": "A content-addressed table row, typed from its identity sidecar.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 137
+      }
+    },
+    {
+      "id": "entry_0123456789ac",
+      "type": "decision",
+      "status": "settled",
+      "slug": "a-content-addressed-bullet-row",
+      "content": "A content-addressed bullet row, bash-only.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 139
+      }
+    },
+    {
+      "id": "entry_0123456789ad",
+      "type": "question",
+      "status": "open",
+      "slug": "a-content-addressed-paragraph-row",
+      "content": "A content-addressed paragraph row, bash-only.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 141
+      }
+    }
+  ],
+  "forward_references": [
+    {
+      "id": "D-98",
+      "sources": [
+        {
+          "file": ".workflow/conformance-wf/workflow-events.jsonl",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "Q-98",
+      "sources": [
+        {
+          "file": ".workflow/conformance-wf/workflow-events.jsonl",
+          "line": 5
+        }
+      ]
+    }
+  ],
+  "near_miss_definitions": [
+    {
+      "id": "D-61",
+      "defined_elsewhere": false,
+      "sources": [
+        {
+          "file": "docs/log.md",
+          "line": 164,
+          "text": "| D-61 (a multi word title) | An index row, not a definition. | s11 |"
+        }
+      ]
+    },
+    {
+      "id": "D-62",
+      "defined_elsewhere": false,
+      "sources": [
+        {
+          "file": "docs/log.md",
+          "line": 165,
+          "text": "| D-62 slice boundaries | A mapping row keyed by id plus a label. | s11 |"
+        }
+      ]
+    },
+    {
+      "id": "D-63",
+      "defined_elsewhere": false,
+      "sources": [
+        {
+          "file": "docs/log.md",
+          "line": 166,
+          "text": "| D-63 (\"a quoted tag\") | Quotes mean prose, not a tag. | s11 |"
+        }
+      ]
+    },
+    {
+      "id": "D-65",
+      "defined_elsewhere": false,
+      "sources": [
+        {
+          "file": "docs/log.md",
+          "line": 176,
+          "text": "D-65 is an id at the start of a line with no em dash after it, so no entry."
+        }
+      ]
+    }
+  ]
+}

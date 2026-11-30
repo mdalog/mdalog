@@ -1,0 +1,333 @@
+{
+  "generated_at": "2026-09-10T00:00:00Z",
+  "entries": [
+    {
+      "id": "D-01",
+      "type": "decision",
+      "status": "settled",
+      "slug": "first-decision",
+      "content": "The first decision.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 5
+      },
+      "identity": "entry_0000000000a1",
+      "tags": [
+        "core",
+        "alpha"
+      ],
+      "occurrences": [
+        {
+          "type": "code",
+          "path": "src/Main.java",
+          "line": 3
+        },
+        {
+          "type": "code",
+          "path": "src/Other.java",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "D-02",
+      "type": "decision",
+      "status": "settled",
+      "slug": "second-decision",
+      "content": "Cites D-01 and a dangling X-99.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 6
+      },
+      "identity": "entry_0000000000a2",
+      "references": [
+        "D-01",
+        "X-99"
+      ],
+      "relationships": [
+        {
+          "type": "references",
+          "target": "D-01"
+        },
+        {
+          "type": "references",
+          "target": "X-99"
+        }
+      ],
+      "tags": "alpha-beta"
+    },
+    {
+      "id": "D-03",
+      "type": "decision",
+      "status": "reversed",
+      "slug": "oldest-in-chain",
+      "content": "Superseded twice over.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 7
+      },
+      "identity": "entry_0000000000a3",
+      "superseded_by": "D-05"
+    },
+    {
+      "id": "D-05",
+      "type": "decision",
+      "status": "reversed",
+      "slug": "middle-of-chain",
+      "content": "Supersedes D-03, superseded by D-06.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 9
+      },
+      "identity": "entry_0000000000a5",
+      "references": [
+        "D-03"
+      ],
+      "relationships": [
+        {
+          "type": "supersedes",
+          "target": "D-03"
+        }
+      ],
+      "superseded_by": "D-06"
+    },
+    {
+      "id": "D-06",
+      "type": "decision",
+      "status": "settled",
+      "slug": "newest-in-chain",
+      "content": "Supersedes D-05.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 10
+      },
+      "identity": "entry_0000000000a6",
+      "references": [
+        "D-05"
+      ],
+      "relationships": [
+        {
+          "type": "supersedes",
+          "target": "D-05"
+        }
+      ]
+    },
+    {
+      "id": "D-07",
+      "type": "decision",
+      "status": "settled",
+      "slug": "cycle-a",
+      "content": "Derived from D-08 (a cycle).",
+      "source": {
+        "file": "docs/log.md",
+        "line": 11
+      },
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-08"
+        }
+      ]
+    },
+    {
+      "id": "D-08",
+      "type": "decision",
+      "status": "settled",
+      "slug": "cycle-b",
+      "content": "Derived from D-07 (a cycle).",
+      "source": {
+        "file": "docs/log.md",
+        "line": 12
+      },
+      "relationships": [
+        {
+          "type": "references",
+          "target": "D-01"
+        },
+        {
+          "type": "derived-from",
+          "target": "D-07"
+        },
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        }
+      ]
+    },
+    {
+      "id": "D-09",
+      "type": "decision",
+      "status": "settled",
+      "slug": "dangling-derivation",
+      "content": "Derived from an entry that is not here.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 13
+      },
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-999"
+        }
+      ]
+    },
+    {
+      "id": "D-10",
+      "type": "decision",
+      "status": "settled",
+      "slug": "two-digits",
+      "content": "Already two digits wide.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 14
+      },
+      "references": [
+        "D-01"
+      ]
+    },
+    {
+      "id": "D-100",
+      "type": "decision",
+      "status": "settled",
+      "slug": "three-digits",
+      "content": "Three digits wide — left alone by normalisation.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 15
+      },
+      "references": [
+        "D-10",
+        "D-01"
+      ]
+    },
+    {
+      "id": "P-01",
+      "type": "principle",
+      "status": "settled",
+      "slug": "first-principle",
+      "name": "First Principle",
+      "content": "Derived from D-01.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 20
+      },
+      "identity": "entry_0000000000b1",
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "D-01"
+        }
+      ],
+      "references": [
+        "D-01"
+      ],
+      "tags": [
+        "alpha"
+      ]
+    },
+    {
+      "id": "P-02",
+      "type": "principle",
+      "status": "settled",
+      "slug": "second-principle",
+      "name": "Second Principle",
+      "content": "Derived from P-01.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 21
+      },
+      "relationships": [
+        {
+          "type": "derived-from",
+          "target": "P-01"
+        }
+      ]
+    },
+    {
+      "id": "Q-01",
+      "type": "question",
+      "status": "open",
+      "slug": "an-open-question",
+      "content": "Still open?",
+      "source": {
+        "file": "docs/log.md",
+        "line": 30
+      }
+    },
+    {
+      "id": "Q-02",
+      "type": "question",
+      "status": "partially-resolved",
+      "slug": "half-answered",
+      "content": "Half answered.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 31
+      },
+      "tags": [
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "id": "Q-03",
+      "type": "question",
+      "status": "resolved",
+      "slug": "answered",
+      "content": "Answered by D-01.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 32
+      },
+      "resolved_by": "D-01"
+    },
+    {
+      "id": "Q-04",
+      "type": "question",
+      "status": "reversed",
+      "slug": "withdrawn",
+      "content": "Withdrawn.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 33
+      },
+      "superseded_by": "Q-03"
+    },
+    {
+      "id": "F-01",
+      "type": "finding",
+      "status": "settled",
+      "slug": "unicode-finding",
+      "name": null,
+      "content": "Quotes \" and a tab\tand \u0001 control, — é, a slash / and \u007f del.",
+      "source": {
+        "file": "docs/findings/ü.md",
+        "line": 2
+      },
+      "tags": []
+    },
+    {
+      "id": "T-01",
+      "type": "thesis",
+      "status": "speculative",
+      "slug": "a-thesis",
+      "content": "A thesis.",
+      "source": {
+        "file": "docs/log.md",
+        "line": 40
+      },
+      "tags": [
+        "alpha",
+        "gamma"
+      ]
+    },
+    {
+      "id": "O-01",
+      "type": "observation",
+      "status": "settled",
+      "slug": "an-observation",
+      "content": "No source line object here.",
+      "source": "docs/log.md:41"
+    }
+  ]
+}

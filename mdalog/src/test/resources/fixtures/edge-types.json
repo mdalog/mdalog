@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "note": "The edge-type vocabulary. Types under ratified are for authoring; types under held_for_scrutiny are read from existing logs but are not recommended for new entries.",
+  "spec_section": "docs/format.md",
+  "ratified": [
+    { "type": "implements", "ratifying_entry": null, "note": "original v1 vocabulary" },
+    { "type": "derived-from", "ratifying_entry": null, "note": "original v1 vocabulary" },
+    { "type": "supports", "ratifying_entry": null, "note": "original v1 vocabulary" },
+    { "type": "contradicts", "ratifying_entry": null, "note": "original v1 vocabulary" },
+    { "type": "references", "ratifying_entry": null, "note": "original v1 vocabulary; untyped, auto-extracted (§7.1)" },
+    { "type": "superseded-by", "ratifying_entry": null, "note": "original v1 vocabulary; derived field, not an authoring path (§7.5) — kept for symmetry/round-trip parsing" },
+    { "type": "supersedes", "ratifying_entry": null, "note": "original v1 vocabulary; the authoring direction for supersession (§7.5)" },
+    { "type": "anchor", "note": "specified since v1; zero authored edges as of this pass (S-17) — the mechanism has no current usage" },
+    { "type": "amends", "note": "edge amendment (§7.5) — append-only correction, additive-only in v1, at most one per entry" },
+    { "type": "refines", "note": "narrows/sharpens the target without reversing it; ratified over 29 entries already carrying it" },
+    { "type": "resolves", "note": "resolution overlay: flips a question open -> resolved and records resolved_by" },
+    { "type": "closes", "note": "navigable provenance only; drives no status transition (distinct from resolves)" },
+    { "type": "retracts", "note": "fold-level tombstone for a mis-typed existing edge; wire form is (entry,type,target), not a plain target" }
+  ],
+  "held_for_scrutiny": [
+    { "type": "relates-to", "note": "read from existing logs, not recommended for new authoring" },
+    { "type": "blocks", "note": "same disposition as relates-to" },
+    { "type": "composes", "note": "same disposition as relates-to" },
+    { "type": "generalises", "note": "same disposition as relates-to" }
+  ]
+}

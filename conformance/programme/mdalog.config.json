@@ -1,0 +1,14 @@
+{
+  "$comment": "One PREFIXED graph read by the lenient grammar.",
+  "version": 1,
+  "graphs": {
+    "research-cf": {
+      "idPrefix": "CF-",
+      "types": { "decision": "D", "question": "Q", "finding": "F", "thesis": "T", "observation": "O", "principle": "P" },
+      "extractor": "programme",
+      "sources": ["docs/research-programmes/fixture/log.md"],
+      "shardDir": "docs/research-programmes/fixture/log",
+      "index": "index/entries.cf.json"
+    }
+  }
+}

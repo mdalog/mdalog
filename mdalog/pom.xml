@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.mdalog</groupId>
+    <artifactId>mdalog-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>mdalog</artifactId>
+  <name>mdalog</name>
+  <description>Model, grammar, fold and index writer. JDK + one JSON library, no framework.</description>
+
+  <dependencies>
+    <!-- The only third-party runtime dependency of core. Kept behind
+         com.mdalog.core.io.Json so the hand-written jq-compatible
+         encoder for the identity hash can sit
+         beside it without Jackson leaking into the model. -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <!-- mdalog-cli's conformance test reuses this module's TreeDiff test helper, so
+             the test classes ship as a test-jar rather than being copied into a second module. -->
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals><goal>test-jar</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

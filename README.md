@@ -1,0 +1,160 @@
+# mdalog
+
+MarkDownAppendLog is an append-only log of typed entries for AI-assisted
+software development. Decisions, principles, questions, findings, theses and
+observations are Markdown rows in your repository. Entries reference and
+supersede each other without losing history. A CLI and an MCP server make the
+log queryable for people and coding agents.
+
+- The log is Markdown in git. The index is generated from it and can be rebuilt
+  at any time.
+- Entries are never edited away. A later entry supersedes, amends, resolves or
+  retracts an earlier one, and the fold computes the current state.
+- A new entry gets an id derived from its content (`entry_<hash>`), so two
+  branches can add entries and merge without a server handing out numbers.
+- There is no service and no account. The CLI is a jar or a native binary, and
+  the MCP server binds to loopback only.
+
+The format is specified in [`docs/format.md`](./docs/format.md).
+
+## Build
+
+Requires Java 21 and Maven.
+
+```
+mvn -B -ntp verify
+```
+
+This builds three modules and runs their tests:
+
+```
+mdalog/       model, parser, fold, index output, identity hash (no Spring)
+mdalog-cli/   command line (picocli), also buildable as a GraalVM native image
+mdalog-mcp/   MCP server (Spring Boot, Spring AI) over Streamable HTTP
+```
+
+## Quick start
+
+A log is a Markdown file with one entry per bullet or table row:
+
+```markdown
+# Decision log
+
+- D-01 — We store prices as integer cents.
+- D-02 — Rounding is half-even, see D-01.
+
+| ID | Question | Status | Resolution |
+|----|----------|--------|------------|
+| Q-01 | Do we need multi-currency? | open | — |
+```
+
+Save it as `docs/log.md` in a git repository, then:
+
+```
+alias mdalog='java -jar /path/to/mdalog-cli/target/mdalog.jar'
+
+mdalog build --out index/entries.json     # generate the index from the Markdown
+mdalog by-id D-02                         # one entry, with its resolved links
+mdalog by-status open                     # every open entry
+mdalog referencing D-01                   # who cites D-01
+mdalog add --type decision --workflow-id pricing-ABC123 \
+    --content "Prices are shown with two decimals, see D-01." \
+    --relationships references:D-01       # append a new entry
+mdalog validate                           # audit the supersession lineage
+```
+
+`mdalog add` appends one row to `docs/log/<workflow-id>.md`, records its
+identity under `docs/entry-identity/`, and prints
+`{"id","intent_id","status","identity"}`.
+
+## Command line
+
+```
+mdalog build [--graph <id>] [--scope <root>] [--out <file>] [--annotations <file>]
+mdalog graphs | by-id <ID> | by-type <t> | by-status <s> | referencing <ID> | referenced-by <ID>
+     | relationships <ID> | relating-to <ID> [<edge-type>]
+     [--graph <id>] [--entries <path>] [--full] [--links] [--no-links] [--count] [--ids]
+mdalog <name.with.dot> [key=value ...] [--graph <id>] [--entries <path>] [--full]   (mdalog --list for the catalogue)
+mdalog add   --type <t> --content <text> --workflow-id <id> [--section <s>]
+           [--relationships type:target,...] [--supersede <X> --justification <why>]
+           [--amends <T>] [--retracts <B>,<T>,<X>] [--standalone] [--native]
+           [--graph <id>] [--workflow-dir <path>] [--scope <root>]
+mdalog bundle --workflow-id <id> [--workflow-dir <path>] [--graph <id>] [--scope <root>]
+           < <JSON array of {type, content, section?, relationships?} specs>
+mdalog identity compute --workflow <id> --seq <n> --content-file <path>
+     identity seq-for --workflow <id>
+     identity record  --workflow <id> --seq <n> --content-file <path> --id <entry-id> [--type <t>]
+mdalog alias-register check [--graph <id> | --all] [--coverage] | resolve <entry_hash|ALIAS>
+     alias-register path [--graph <id>] | paths
+     [--config <mdalog.config.json>] [--identity-dir <dir>] [--register <file>]
+mdalog validate [--graph <id>] [--scope <root>]
+mdalog ingest --corpus-id <slug> --reranker-cmd <cmd> [--reranker-timeout <seconds>]
+           [--graph <id>] [--samples <n>] [--min-score <0..1>] [--min-margin <0..1>]
+           [--top-k <n>] [--scope <root>] [<file>]   (default: stdin)
+mdalog pr-event --type <t> --content <text> --reference <entry-id> --source-revision <rev>
+           [--graph <id>] [--scope <root>]
+```
+
+Exit codes: 0 ok, 1 miss, 2 usage error, 3 infrastructure error, 5 malformed
+index. Errors are one JSON envelope on stderr. `MDALOG_REPO_ROOT` sets the
+repository root for queries. `WORKFLOW_ID` is the default for `--workflow-id`.
+
+`bundle` writes N entries under one lock. Every address is computed before the
+first row is written, so `#N` sibling references resolve in both directions. On
+failure the files are rolled back to their bytes before the bundle.
+
+`validate` is a read-only audit of the `supersedes` lineage (cycles and
+double-supersede conflicts). It exits 1 if it finds anything.
+
+`ingest` turns unstructured text into entries in four stages: segment, type and
+anchor, connect, confirm. The CLI calls no model itself. `--reranker-cmd` names
+an external program that receives
+`{"segment_text","candidates":[{"id","description"}]}` on stdin and answers
+`{"candidate_id","rationale"}` on stdout.
+
+`pr-event` writes an explicitly linked event through the same
+deterministic write path, with no model call. `--reference` must name an existing entry. The pair
+of `--reference` and `--source-revision` is the replay key, so repeating it is a
+no-op.
+
+## MCP server
+
+```
+java -jar mdalog-mcp/target/mdalog-mcp.jar --mdalog.mcp.repo-root=<repo>   # POST http://127.0.0.1:3737/mcp
+```
+
+The `entries.*` operations (`query`, `fold`, `occurrences`, `referenced_in`,
+`add`, `commit_bundle`, `ask`, and the `ingest` operations) are MCP tools over
+Streamable HTTP. Requests and results of the operations declared in
+[`entries-api-spec.json`](./mdalog-mcp/src/main/resources/com/mdalog/mcp/entries-api-spec.json)
+are validated against that contract.
+
+**The endpoint is unauthenticated.** Any process that can reach it can read the
+log and write entries. The server binds to loopback only, refuses any other
+address and rejects cross-origin requests. Do not run it on a shared machine.
+
+## Native binary
+
+```
+JAVA_HOME=<GraalVM CE 21> mvn -B -ntp -Pnative -DskipTests -pl mdalog-cli -am package   # -> mdalog-cli/target/mdalog
+bash scripts/coldstart.sh mdalog-cli/target/mdalog mdalog/src/test/resources/fixtures/named-query 20 50 D-01
+```
+
+`scripts/coldstart.sh` measures the process start of `mdalog by-id` and fails
+when the median is over the budget (50 ms here). The `native` profile is off by
+default, and the JVM build does not need GraalVM.
+
+## Conformance corpus
+
+[`conformance/`](./conformance/README.md) holds small fictional logs, each with
+a recorded reference output. They include retired and malformed row shapes.
+`mvn verify` replays them in-process, and `scripts/conformance.sh` replays them
+through a built jar or native binary.
+
+## Licence
+
+MIT, see [`LICENSE`](./LICENSE).
+
+Contributions are accepted under the same licence. Sign off each commit with
+`git commit -s` to certify the
+[Developer Certificate of Origin](https://developercertificate.org/).
