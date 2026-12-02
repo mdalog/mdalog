@@ -1,5 +1,17 @@
 # mdalog
 
+[![CI](https://github.com/mdalog/mdalog/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mdalog/mdalog/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/mdalog/mdalog?include_prereleases&sort=semver&logo=github)](https://github.com/mdalog/mdalog/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/mdalog/mdalog/total?logo=github)](https://github.com/mdalog/mdalog/releases)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mdalog/mdalog/badge)](https://scorecard.dev/viewer/?uri=github.com/mdalog/mdalog)
+[![License: MIT](https://img.shields.io/github/license/mdalog/mdalog)](./LICENSE)
+<br>
+[![Java 21+](https://img.shields.io/badge/Java-21%2B-ED8B00?logo=openjdk&logoColor=white)](https://adoptium.net/)
+[![Native binaries](https://img.shields.io/badge/native-linux%20%7C%20macOS%20%7C%20Windows-F29111?logo=graalvm&logoColor=white)](https://github.com/mdalog/mdalog/releases/latest)
+[![MCP server](https://img.shields.io/badge/MCP-server-6E56CF?logo=modelcontextprotocol&logoColor=white)](#mcp-server)
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
+[![DCO](https://img.shields.io/badge/DCO-signed--off-blue)](./CONTRIBUTING.md#sign-your-commits-dco)
+
 MarkDownAppendLog is an append-only log of typed entries for AI-assisted
 software development. Decisions, principles, questions, findings, theses and
 observations are Markdown rows in your repository. Entries reference and
@@ -193,6 +205,10 @@ hyphen (`v0.2.0-rc.1`) becomes a pre-release.
 
 MIT, see [`LICENSE`](./LICENSE).
 
-Contributions are accepted under the same licence. Sign off each commit with
-`git commit -s` to certify the
-[Developer Certificate of Origin](https://developercertificate.org/).
+## Contributing
+
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md). Contributions are accepted under
+the same licence, with each commit signed off (`git commit -s`) to certify the
+[Developer Certificate of Origin](https://developercertificate.org/). Please
+follow the [Code of Conduct](./CODE_OF_CONDUCT.md), and report security
+problems privately as described in [`SECURITY.md`](./SECURITY.md).
