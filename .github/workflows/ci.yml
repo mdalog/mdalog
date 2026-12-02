@@ -17,7 +17,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn -B -ntp verify
+      - run: ./mvnw -B -ntp verify
 
   # Builds the linux-x64 CLI binary, runs the cold-start script against the
   # in-repo fixture root, and replays the conformance corpus through the native

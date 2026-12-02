@@ -17,12 +17,36 @@ log queryable for people and coding agents.
 
 The format is specified in [`docs/format.md`](./docs/format.md).
 
-## Build
+## Install
 
-Requires Java 21 and Maven.
+Download from the [latest release](https://github.com/mdalog/mdalog/releases/latest):
+
+| Asset | For |
+|-------|-----|
+| `mdalog-linux-x64`, `mdalog-linux-arm64`, `mdalog-macos-arm64`, `mdalog-windows-x64.exe` | native CLI, no Java needed |
+| `mdalog.jar` | the CLI on any OS with Java 21+ (`java -jar mdalog.jar`) |
+| `mdalog-mcp.jar` | the MCP server, Java 21+ |
+| `SHA256SUMS` | checksums of all of the above |
+
+For example, on Apple silicon:
 
 ```
-mvn -B -ntp verify
+curl -fLO https://github.com/mdalog/mdalog/releases/latest/download/mdalog-macos-arm64
+curl -fLO https://github.com/mdalog/mdalog/releases/latest/download/SHA256SUMS
+shasum -a 256 --ignore-missing -c SHA256SUMS
+chmod +x mdalog-macos-arm64 && mv mdalog-macos-arm64 /usr/local/bin/mdalog
+xattr -d com.apple.quarantine /usr/local/bin/mdalog   # the binary is not notarized
+mdalog --version
+```
+
+Changes per version are in [`CHANGELOG.md`](./CHANGELOG.md).
+
+## Build
+
+Requires Java 21. The Maven wrapper fetches Maven itself.
+
+```
+./mvnw -B -ntp verify
 ```
 
 This builds three modules and runs their tests:
@@ -136,7 +160,7 @@ address and rejects cross-origin requests. Do not run it on a shared machine.
 ## Native binary
 
 ```
-JAVA_HOME=<GraalVM CE 21> mvn -B -ntp -Pnative -DskipTests -pl mdalog-cli -am package   # -> mdalog-cli/target/mdalog
+JAVA_HOME=<GraalVM CE 21> ./mvnw -B -ntp -Pnative -DskipTests -pl mdalog-cli -am package   # -> mdalog-cli/target/mdalog
 bash scripts/coldstart.sh mdalog-cli/target/mdalog mdalog/src/test/resources/fixtures/named-query 20 50 D-01
 ```
 
@@ -150,6 +174,20 @@ default, and the JVM build does not need GraalVM.
 a recorded reference output. They include retired and malformed row shapes.
 `mvn verify` replays them in-process, and `scripts/conformance.sh` replays them
 through a built jar or native binary.
+
+## Releasing
+
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new
+   `## [X.Y.Z]` heading and add its compare link at the bottom.
+2. Optionally run the `release` workflow by hand (Actions → release → Run
+   workflow) as a dry run: it builds and smoke-tests every platform and
+   publishes nothing.
+3. Tag and push: `git tag -s vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`.
+
+The tag sets the version (the POM on `main` stays at `-SNAPSHOT`), and
+`.github/workflows/release.yml` builds the jars and native binaries and
+publishes them with that CHANGELOG section as the release notes. A tag with a
+hyphen (`v0.2.0-rc.1`) becomes a pre-release.
 
 ## Licence
 
