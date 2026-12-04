@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="mdalog">
+  <!-- Four log rows. Row 2 is reversed (superseded); row 4 is the newest entry,
+       and its hook points back at the row it supersedes. -->
+  <rect x="8" y="10" width="38" height="7" rx="3.5" fill="#141A2E"/>
+  <rect x="8" y="23" width="28" height="7" rx="3.5" fill="#141A2E" fill-opacity=".28"/>
+  <rect x="8" y="36" width="36" height="7" rx="3.5" fill="#141A2E"/>
+  <rect x="8" y="49" width="22" height="7" rx="3.5" fill="#2F4BFF"/>
+  <path d="M35 52.5 H48 a6 6 0 0 0 6 -6 V32.5 a6 6 0 0 0 -6 -6 H42" fill="none" stroke="#2F4BFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45.5 21.5 L40.5 26.5 L45.5 31.5" fill="none" stroke="#2F4BFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

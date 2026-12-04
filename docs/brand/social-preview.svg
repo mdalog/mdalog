@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <rect width="1280" height="640" fill="#F5F6F9"/>
+  <g fill="#DCE0EA">
+    <rect x="0" y="560" width="1280" height="1"/>
+  </g>
+  <g transform="translate(265 170) scale(3)">
+  <g transform="translate(0 -1)">
+    <rect x="8" y="10" width="38" height="7" rx="3.5" fill="#141A2E"/>
+    <rect x="8" y="23" width="28" height="7" rx="3.5" fill="#141A2E" fill-opacity=".28"/>
+    <rect x="8" y="36" width="36" height="7" rx="3.5" fill="#141A2E"/>
+    <rect x="8" y="49" width="22" height="7" rx="3.5" fill="#2F4BFF"/>
+    <path d="M35 52.5 H48 a6 6 0 0 0 6 -6 V32.5 a6 6 0 0 0 -6 -6 H42" fill="none" stroke="#2F4BFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45.5 21.5 L40.5 26.5 L45.5 31.5" fill="none" stroke="#2F4BFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(76 0)">
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#141A2E">
+    <path d="M2.5 20 V44 M2.5 27.25 a7.25 7.25 0 0 1 14.5 0 V44 M17 27.25 a7.25 7.25 0 0 1 14.5 0 V44"/>
+    <circle cx="51" cy="32" r="9.5"/><path d="M60.5 4 V44"/>
+    <circle cx="80" cy="32" r="9.5"/><path d="M89.5 22.5 V44"/>
+  </g>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4BFF">
+    <path d="M99.5 4 V37 a7 7 0 0 0 7 7"/>
+    <circle cx="125" cy="32" r="9.5"/>
+    <circle cx="154" cy="32" r="9.5"/><path d="M163.5 22.5 V48 a10 10 0 0 1 -10 10 H147"/>
+  </g>
+  </g>
+</g>
+  <text x="640" y="440" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="40" font-weight="500" fill="#141A2E">A decision log that only grows.</text>
+  <text x="640" y="496" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" fill="#4F5774">Typed Markdown entries in git · CLI and MCP server for people and coding agents</text>
+  <text x="640" y="608" text-anchor="middle" font-family="Menlo, monospace" font-size="20" fill="#4F5774">github.com/mdalog/mdalog</text>
+</svg>

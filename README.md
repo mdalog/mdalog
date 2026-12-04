@@ -1,4 +1,25 @@
-# mdalog
+<p align="center">
+  <a href="https://mdalog.github.io/mdalog/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/mdalog-logo-dark.svg">
+      <img src="docs/brand/mdalog-logo.svg" alt="mdalog" width="320">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <b>A decision log that only grows.</b><br>
+  Typed Markdown entries in git, with a CLI and an MCP server for people and coding agents.
+</p>
+
+<p align="center">
+  <a href="https://mdalog.github.io/mdalog/">Website</a> ·
+  <a href="./docs/format.md">Format spec</a> ·
+  <a href="https://github.com/mdalog/mdalog/releases/latest">Download</a> ·
+  <a href="./CHANGELOG.md">Changelog</a>
+</p>
+
+<div align="center">
 
 [![CI](https://github.com/mdalog/mdalog/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mdalog/mdalog/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/mdalog/mdalog?include_prereleases&sort=semver&logo=github)](https://github.com/mdalog/mdalog/releases/latest)
@@ -11,6 +32,8 @@
 [![MCP server](https://img.shields.io/badge/MCP-server-6E56CF?logo=modelcontextprotocol&logoColor=white)](#mcp-server)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
 [![DCO](https://img.shields.io/badge/DCO-signed--off-blue)](./CONTRIBUTING.md#sign-your-commits-dco)
+
+</div>
 
 MarkDownAppendLog is an append-only log of typed entries for AI-assisted
 software development. Decisions, principles, questions, findings, theses and
