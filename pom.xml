@@ -80,7 +80,7 @@
       Framework 7's AOT emits only the GraalVM for JDK 23+ reachability-metadata.json (see the
       note on that profile in mdalog-mcp/pom.xml).
     -->
-    <native-maven-plugin.version>0.10.6</native-maven-plugin.version>
+    <native-maven-plugin.version>1.1.20</native-maven-plugin.version>
   </properties>
 
   <dependencyManagement>
