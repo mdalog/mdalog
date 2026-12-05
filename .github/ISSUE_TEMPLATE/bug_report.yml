@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in the CLI, the MCP server or the fold does not behave as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. For a security problem, please use a
+        [private report](https://github.com/mdalog/mdalog/security/advisories/new) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `mdalog --version`, or the commit you built.
+      placeholder: mdalog 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - CLI (jar)
+        - CLI (native binary)
+        - MCP server
+        - Log format / fold
+        - Docs
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: macOS 15 arm64, Java 21
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The smallest log and the exact command or MCP call. Paste log rows as text, not screenshots.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What should have happened, ideally with a pointer to docs/format.md or the README.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: What happened, including the exit code and the stderr envelope.
+      render: text
+    validations:
+      required: true

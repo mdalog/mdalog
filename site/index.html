@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mdalog · a decision log that only grows</title>
+<meta name="description" content="An append-only Markdown log of typed decisions, principles, questions and findings, with a CLI and an MCP server for people and coding agents.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="mdalog">
+<meta property="og:description" content="A decision log that only grows. Typed Markdown entries in git, with a CLI and an MCP server.">
+<meta property="og:url" content="https://mdalog.github.io/mdalog/">
+<meta property="og:image" content="https://mdalog.github.io/mdalog/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ledger-paper page; hero pairs the thesis with a live log + fold demo; sections below run in one 1080px column. */
+:root {
+  --paper: #F5F6F9;
+  --plate: #FFFFFF;
+  --ink: #141A2E;
+  --ink-2: #4F5774;
+  --rule: #DCE0EA;
+  --accent: #2F4BFF;
+  --accent-soft: rgba(47,75,255,.09);
+  --on-accent: #FFFFFF;
+  --code-bg: #EEF0F5;
+  --open: #9A5B00; --open-bg: #FFF1D6;
+  --resolved: #17704A; --resolved-bg: #DDF4E8;
+  --settled: #2B3350; --settled-bg: #E6E9F2;
+  --reversed: #7A8099; --reversed-bg: transparent;
+  --mark-ink: var(--ink); --mark-accent: var(--accent);
+  --f-display: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0D1020; --plate: #151A2E; --ink: #E7EAF3; --ink-2: #9CA4C2; --rule: #262C46;
+  --accent: #8B9CFF; --accent-soft: rgba(139,156,255,.12); --on-accent: #0D1020; --code-bg: #111528;
+  --open: #F5B451; --open-bg: rgba(245,180,81,.14);
+  --resolved: #5FD39A; --resolved-bg: rgba(95,211,154,.13);
+  --settled: #C9CFE4; --settled-bg: rgba(201,207,228,.1);
+  --reversed: #7D84A0; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #0D1020; --plate: #151A2E; --ink: #E7EAF3; --ink-2: #9CA4C2; --rule: #262C46;
+  --accent: #8B9CFF; --accent-soft: rgba(139,156,255,.12); --on-accent: #0D1020; --code-bg: #111528;
+  --open: #F5B451; --open-bg: rgba(245,180,81,.14);
+  --resolved: #5FD39A; --resolved-bg: rgba(95,211,154,.13);
+  --settled: #C9CFE4; --settled-bg: rgba(201,207,228,.1);
+  --reversed: #7D84A0; color-scheme: dark }
+
+* { box-sizing: border-box }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px) }
+html { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--f-body); margin: 0 }
+.in { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+a { color: var(--accent); text-underline-offset: 3px }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -.025em }
+h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.1; font-weight: 700 }
+h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; font-weight: 600 }
+h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em }
+p { margin: 0 }
+.eyebrow { font-family: var(--f-code); font-size: 13px; letter-spacing: .06em; color: var(--ink-2) }
+code, pre, kbd { font-family: var(--f-code) }
+:not(pre) > code { font-size: .88em; background: var(--code-bg); padding: .1em .35em; border-radius: 3px }
+
+/* Header */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper) }
+header .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink) }
+.brand svg { height: 28px; width: auto }
+nav { display: flex; gap: 22px; font-size: 15px }
+nav a { color: var(--ink-2); text-decoration: none }
+nav a:hover { color: var(--ink) }
+@media (max-width: 640px) { nav .opt { display: none } }
+
+/* Hero */
+.hero { padding-block: 64px 72px }
+.hero .in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: start }
+.thesis { display: grid; gap: 22px; padding-top: 12px }
+.thesis p.sub { font-size: 19px; color: var(--ink-2); max-width: 46ch }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--f-body); text-decoration: none; padding: 11px 18px; border-radius: 5px; border: 1px solid var(--rule); color: var(--ink); background: var(--plate); cursor: pointer }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+.btn:hover { border-color: var(--accent) }
+.btn.primary:hover { filter: brightness(1.08) }
+.meta { font-family: var(--f-code); font-size: 13px; color: var(--ink-2) }
+@media (max-width: 900px) { .hero .in { grid-template-columns: 1fr } }
+
+/* Demo */
+.demo { background: var(--plate); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; box-shadow: 0 20px 50px -30px rgba(20,26,46,.35) }
+.pane-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--rule); font-family: var(--f-code); font-size: 12.5px; color: var(--ink-2) }
+.pane-h b { color: var(--ink); font-weight: 500 }
+.src { overflow-x: auto; background: var(--code-bg); }
+.src ol { list-style: none; margin: 0; padding: 10px 0; font-family: var(--f-code); font-size: 12.5px; line-height: 1.85; min-width: max-content }
+.src li { display: grid; grid-template-columns: 2.2em 1.4em 1fr; padding-right: 16px; white-space: pre }
+.src .ln { text-align: right; color: var(--reversed); font-variant-numeric: tabular-nums; padding-right: .6em; user-select: none }
+.src .gut { color: var(--accent); font-weight: 500; user-select: none }
+.src li.new { background: var(--accent-soft) }
+.src li.new.enter { animation: append .5s ease-out }
+@keyframes append { from { background: color-mix(in srgb, var(--accent) 30%, transparent) } }
+@media (prefers-reduced-motion: reduce) { .src li.new.enter { animation: none } }
+.src .id { color: var(--ink); font-weight: 500 }
+.src .edge { color: var(--accent) }
+.src .pipe { color: var(--reversed) }
+.fold { list-style: none; margin: 0; padding: 6px 0 }
+.fold li { display: grid; grid-template-columns: 4.2em minmax(0,1fr) auto; gap: 12px; align-items: baseline; padding: 8px 14px; border-top: 1px solid var(--rule) }
+.fold li:first-child { border-top: 0 }
+.fold .fid { font-family: var(--f-display); font-weight: 600; font-size: 13px }
+.fold .txt { font-size: 14.5px; line-height: 1.45; min-width: 0 }
+.fold .note { display: block; font-family: var(--f-code); font-size: 12px; color: var(--ink-2); margin-top: 2px }
+.fold li.reversed .fid, .fold li.reversed .txt > span:first-child { color: var(--reversed); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--reversed) 60%, transparent) }
+.fold li.changed { animation: flash .9s ease-out }
+@keyframes flash { from { background: var(--accent-soft) } }
+@media (prefers-reduced-motion: reduce) { .fold li.changed { animation: none } }
+.pill { font-family: var(--f-code); font-size: 11.5px; padding: 2px 8px; border-radius: 99px; white-space: nowrap; border: 1px solid transparent }
+.pill.settled { color: var(--settled); background: var(--settled-bg) }
+.pill.open { color: var(--open); background: var(--open-bg) }
+.pill.resolved { color: var(--resolved); background: var(--resolved-bg) }
+.pill.reversed { color: var(--reversed); border-color: var(--rule) }
+.step { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; border-top: 1px solid var(--rule); flex-wrap: wrap }
+.step p { font-size: 14px; color: var(--ink-2); flex: 1 1 240px; min-width: 0 }
+.step p b { color: var(--ink); font-weight: 600 }
+.step .btn { padding: 8px 14px; font-size: 14px }
+
+/* Sections */
+section.band { padding-block: 72px; border-top: 1px solid var(--rule) }
+.head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 64ch }
+.head p { color: var(--ink-2) }
+.props { display: grid; gap: 28px 40px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) }
+.prop { display: grid; gap: 8px; align-content: start }
+.prop p { color: var(--ink-2); font-size: 16px }
+.prop .k { font-family: var(--f-code); font-size: 12.5px; color: var(--accent) }
+
+.types { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden }
+.type { background: var(--plate); padding: 18px; display: grid; gap: 6px; align-content: start }
+.type .l { font-family: var(--f-display); font-size: 30px; font-weight: 700; line-height: 1; color: var(--accent) }
+.type .n { font-family: var(--f-code); font-size: 13px; color: var(--ink) }
+.type p { font-size: 14.5px; color: var(--ink-2); line-height: 1.45 }
+
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--plate); margin-top: 28px }
+table { border-collapse: collapse; width: 100%; font-size: 15px }
+th, td { text-align: left; padding: 11px 16px; border-top: 1px solid var(--rule); vertical-align: top }
+thead th { border-top: 0; font-family: var(--f-code); font-weight: 500; font-size: 12.5px; color: var(--ink-2); letter-spacing: .04em }
+td:first-child { font-family: var(--f-code); color: var(--accent); white-space: nowrap }
+td:last-child { color: var(--ink-2) }
+
+.split { display: grid; gap: 40px; grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr } }
+.col { display: grid; gap: 16px; align-content: start; min-width: 0 }
+.col > p { color: var(--ink-2) }
+.code { position: relative; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 8px; min-width: 0 }
+.code pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.7 }
+.code .c { color: var(--reversed) }
+.code .copy { position: absolute; top: 8px; right: 8px; font: 500 12px var(--f-body); padding: 4px 10px; border-radius: 4px; border: 1px solid var(--rule); background: var(--plate); color: var(--ink-2); cursor: pointer }
+.code .copy:hover { color: var(--accent); border-color: var(--accent) }
+
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--rule) }
+.tabs button { font: 500 14px var(--f-body); padding: 9px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); cursor: pointer; margin-bottom: -1px }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent) }
+.assets { font-size: 15px; color: var(--ink-2) }
+.assets code { white-space: nowrap }
+.warn { border-left: 3px solid var(--open); padding: 10px 14px; background: var(--open-bg); border-radius: 0 6px 6px 0; font-size: 15px; color: var(--ink) }
+
+footer { border-top: 1px solid var(--rule); padding-block: 36px 48px; font-size: 14.5px; color: var(--ink-2) }
+footer .in { display: flex; gap: 20px 32px; justify-content: space-between; flex-wrap: wrap; align-items: center }
+footer nav { flex-wrap: wrap; gap: 16px 22px }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64">
+    <rect x="8" y="10" width="38" height="7" rx="3.5" fill="var(--mark-ink)"/>
+    <rect x="8" y="23" width="28" height="7" rx="3.5" fill="var(--mark-ink)" fill-opacity=".28"/>
+    <rect x="8" y="36" width="36" height="7" rx="3.5" fill="var(--mark-ink)"/>
+    <rect x="8" y="49" width="22" height="7" rx="3.5" fill="var(--mark-accent)"/>
+    <path d="M35 52.5 H48 a6 6 0 0 0 6 -6 V32.5 a6 6 0 0 0 -6 -6 H42" fill="none" stroke="var(--mark-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45.5 21.5 L40.5 26.5 L45.5 31.5" fill="none" stroke="var(--mark-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="logo" viewBox="0 -1 250 64">
+    <use href="#mark" width="64" height="64" y="-1"/>
+    <g transform="translate(76 0)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="var(--mark-ink)"><path d="M2.5 20 V44 M2.5 27.25 a7.25 7.25 0 0 1 14.5 0 V44 M17 27.25 a7.25 7.25 0 0 1 14.5 0 V44"/><circle cx="51" cy="32" r="9.5"/><path d="M60.5 4 V44"/><circle cx="80" cy="32" r="9.5"/><path d="M89.5 22.5 V44"/></g>
+      <g stroke="var(--mark-accent)"><path d="M99.5 4 V37 a7 7 0 0 0 7 7"/><circle cx="125" cy="32" r="9.5"/><circle cx="154" cy="32" r="9.5"/><path d="M163.5 22.5 V48 a10 10 0 0 1 -10 10 H147"/></g>
+    </g>
+  </symbol>
+</defs></svg>
+
+<header>
+  <div class="in">
+    <a class="brand" href="#top" aria-label="mdalog home"><svg viewBox="0 -1 250 64" aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav aria-label="Main">
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#install">Install</a>
+      <a href="https://github.com/mdalog/mdalog/blob/main/docs/format.md">Format spec</a>
+      <a href="https://github.com/mdalog/mdalog">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="in">
+      <div class="thesis">
+        <span class="eyebrow">MarkDown Append Log · v0.1.0</span>
+        <h1>A decision log that only grows.</h1>
+        <p class="sub">mdalog keeps decisions, principles, questions and findings as typed Markdown rows in your repository. A later entry supersedes an earlier one instead of editing it, and the fold computes what is in force today. People and coding agents query it through a CLI and an MCP server.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#install">Install mdalog</a>
+          <a class="btn" href="https://github.com/mdalog/mdalog/blob/main/docs/format.md">Read the format</a>
+        </div>
+        <span class="meta">MIT · Java 21+ or native binary · no server, no account</span>
+      </div>
+
+      <div class="demo" aria-label="Interactive example: append entries and watch the fold">
+        <div class="pane-h"><b>docs/log.md</b><span>append-only</span></div>
+        <div class="src"><ol id="src"></ol></div>
+        <div class="pane-h"><b>mdalog build → fold</b><span id="count"></span></div>
+        <ul class="fold" id="fold"></ul>
+        <div class="step"><p id="caption"></p><button class="btn primary" type="button" id="next">Append D-02</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="in">
+      <div class="head">
+        <span class="eyebrow">How it works</span>
+        <h2>History stays in the file. The current state is computed.</h2>
+        <p>Teams and agents make decisions faster than anyone writes them down. mdalog gives each one an id, a type and typed links, in a format that diffs and merges like any other Markdown.</p>
+      </div>
+      <div class="props">
+        <div class="prop"><span class="k">docs/log.md</span><h3>Markdown in git</h3><p>Entries are bullets or table rows in files you already review. The JSON index is generated from them and can be rebuilt at any time.</p></div>
+        <div class="prop"><span class="k">@supersedes(D-01)</span><h3>Nothing is edited away</h3><p>A later entry supersedes, amends, resolves or retracts an earlier one. The fold applies those edges and reports each entry's status.</p></div>
+        <div class="prop"><span class="k">entry_7c8932a5a01b</span><h3>Ids from content</h3><p>A new entry can be keyed by a hash of its content, so two branches add entries and merge without a server handing out numbers.</p></div>
+        <div class="prop"><span class="k">127.0.0.1:3737</span><h3>No service to run</h3><p>The CLI is a jar or a native binary. The MCP server binds to loopback only and rejects cross-origin requests.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="head">
+        <span class="eyebrow">Entry types</span>
+        <h2>Six letters cover most of what a project decides.</h2>
+        <p>The default graph declares these types. Other graphs declare their own map, for example a <code>risk</code> or <code>hypothesis</code> type.</p>
+      </div>
+      <div class="types">
+        <div class="type"><span class="l">D</span><span class="n">decision</span><p>A choice that was made, with its rationale.</p></div>
+        <div class="type"><span class="l">P</span><span class="n">principle</span><p>A rule the project follows.</p></div>
+        <div class="type"><span class="l">Q</span><span class="n">question</span><p>Something unresolved, tracked until answered.</p></div>
+        <div class="type"><span class="l">F</span><span class="n">finding</span><p>A verified fact.</p></div>
+        <div class="type"><span class="l">T</span><span class="n">thesis</span><p>A claim under exploration.</p></div>
+        <div class="type"><span class="l">O</span><span class="n">observation</span><p>A noticed pattern.</p></div>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>EDGE</th><th>MEANING</th><th>EFFECT IN THE FOLD</th></tr></thead>
+          <tbody>
+            <tr><td>@supersedes(X)</td><td>This entry replaces X.</td><td>X becomes <code>reversed</code> and records <code>superseded_by</code>.</td></tr>
+            <tr><td>@resolves(Q)</td><td>This entry answers question Q.</td><td>An open Q becomes <code>resolved</code> and records <code>resolved_by</code>.</td></tr>
+            <tr><td>@amends(T)</td><td>This entry's other edges belong to T.</td><td>The edges move to T, as if written on its line.</td></tr>
+            <tr><td>@retracts(E,type,X)</td><td>Cancels an edge E declared on X.</td><td>The named edge is skipped.</td></tr>
+            <tr><td>@derived-from(X)</td><td>This entry is justified by X.</td><td>None. Also <code>implements</code>, <code>supports</code>, <code>refines</code>, <code>contradicts</code> and more.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="install">
+    <div class="in">
+      <div class="head">
+        <span class="eyebrow">Install</span>
+        <h2>One binary, checked against SHA256SUMS.</h2>
+        <p>Native binaries need no Java. The jars run anywhere with Java 21 or later. Every asset is on the <a href="https://github.com/mdalog/mdalog/releases/latest">latest release</a>.</p>
+      </div>
+      <div class="col">
+        <div class="tabs" role="tablist" aria-label="Platform" id="tabs"></div>
+        <div class="code" role="tabpanel" id="panel"><button class="copy" type="button" id="copy-install">Copy</button><pre id="install-code"></pre></div>
+        <p class="assets" id="note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in split">
+      <div class="col">
+        <span class="eyebrow">Command line</span>
+        <h2>Query the log like an index.</h2>
+        <p>Exit codes are stable (0 ok, 1 miss, 2 usage, 3 infrastructure, 5 malformed index) and errors are one JSON envelope on stderr, so scripts and agents can rely on them.</p>
+        <div class="code"><button class="copy" type="button" data-copy="cli">Copy</button><pre id="cli"><span class="c"># generate the index from the Markdown</span>
+mdalog build --out index/entries.json
+
+mdalog by-id D-02            <span class="c"># one entry, links resolved</span>
+mdalog by-status open        <span class="c"># every open entry</span>
+mdalog referencing D-01      <span class="c"># who cites D-01</span>
+
+<span class="c"># append a decision that replaces D-01</span>
+mdalog add --type decision --workflow-id pricing \
+  --content "Prices are integer millicents." \
+  --supersede D-01 --justification "FX needs sub-cent precision"
+
+mdalog validate              <span class="c"># audit the supersession lineage</span></pre></div>
+      </div>
+      <div class="col">
+        <span class="eyebrow">MCP server</span>
+        <h2>Give coding agents the same log.</h2>
+        <p>The <code>entries.*</code> operations (<code>query</code>, <code>fold</code>, <code>add</code>, <code>commit_bundle</code>, <code>ask</code> and the ingest operations) are MCP tools over Streamable HTTP, validated against a published contract.</p>
+        <div class="code"><button class="copy" type="button" data-copy="mcp">Copy</button><pre id="mcp">java -jar mdalog-mcp.jar \
+  --mdalog.mcp.repo-root=.
+<span class="c"># → POST http://127.0.0.1:3737/mcp</span></pre></div>
+        <p class="warn">The endpoint has no authentication. Any process that can reach it can read the log and write entries, so don't run it on a shared machine.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>mdalog is MIT licensed. Contributions are signed off under the DCO.</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/mdalog/mdalog/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/mdalog/mdalog/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/mdalog/mdalog/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/mdalog/mdalog/releases">Releases</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// ---------- Fold demo ----------
+const base = [
+  { id: "D-01", type: "decision", text: "We store prices as integer cents.", sec: "§2", edges: [] },
+  { id: "Q-01", type: "question", text: "Do we need multi-currency?", sec: "§3", edges: [] },
+  { id: "F-01", type: "finding", text: "14% of EU orders pay with non-EUR cards.", sec: "§3", edges: [["references", "Q-01"]] },
+];
+const steps = [
+  { e: { id: "D-02", type: "decision", text: "Prices are integer millicents, for FX conversion.", sec: "§2", edges: [["supersedes", "D-01"], ["derived-from", "F-01"]] },
+    say: "<b>D-02 supersedes D-01.</b> D-01 stays in the file; the fold marks it reversed." },
+  { e: { id: "D-03", type: "decision", text: "Checkout supports EUR, GBP and CHF.", sec: "§3", edges: [["resolves", "Q-01"]] },
+    say: "<b>D-03 resolves Q-01.</b> The open question is now resolved, with a pointer to its answer." },
+];
+let shown = 0, lastChanged = [];
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+function fold(entries) {
+  const st = {};
+  entries.forEach(e => st[e.id] = { ...e, status: e.type === "question" ? "open" : "settled" });
+  entries.forEach(e => e.edges.forEach(([t, x]) => {
+    if (!st[x]) return;
+    if (t === "supersedes") { st[x].status = "reversed"; st[x].by = "superseded_by " + e.id; }
+    if (t === "resolves" && st[x].status === "open") { st[x].status = "resolved"; st[x].by = "resolved_by " + e.id; }
+  }));
+  return entries.map(e => st[e.id]);
+}
+
+function render(animate) {
+  const entries = base.concat(steps.slice(0, shown).map(s => s.e));
+  const src = document.getElementById("src");
+  src.innerHTML = entries.map((e, i) => {
+    const isNew = i >= base.length;
+    const edges = e.edges.map(([t, x]) => `<span class="edge">@${t}(${x})</span>`).join(" ");
+    const pipe = '<span class="pipe">|</span>';
+    return `<li class="${isNew ? "new" : ""}${isNew && animate && i === entries.length - 1 ? " enter" : ""}"><span class="ln">${i + 1}</span><span class="gut">${isNew ? "+" : ""}</span><span>${pipe} <span class="id">${e.id}</span> ${pipe} ${esc(e.text)} ${pipe} ${e.sec} ${pipe} ${edges} ${pipe}</span></li>`;
+  }).join("");
+  const folded = fold(entries);
+  document.getElementById("fold").innerHTML = folded.map(e =>
+    `<li class="${e.status === "reversed" ? "reversed" : ""}${animate && lastChanged.includes(e.id) ? " changed" : ""}"><span class="fid">${e.id}</span><span class="txt"><span>${esc(e.text)}</span>${e.by ? `<span class="note">${e.by}</span>` : ""}</span><span class="pill ${e.status}">${e.status}</span></li>`
+  ).join("");
+  const inForce = folded.filter(e => e.status !== "reversed").length;
+  document.getElementById("count").textContent = `${entries.length} rows · ${inForce} in force`;
+  const btn = document.getElementById("next");
+  if (shown < steps.length) {
+    btn.textContent = "Append " + steps[shown].e.id;
+    document.getElementById("caption").innerHTML = shown === 0
+      ? "Three entries, each with an id, a type and a status. Append the next one."
+      : steps[shown - 1].say;
+  } else {
+    btn.textContent = "Start over";
+    document.getElementById("caption").innerHTML = steps[shown - 1].say + " Every row is still there.";
+  }
+}
+document.getElementById("next").addEventListener("click", () => {
+  if (shown < steps.length) {
+    lastChanged = steps[shown].e.edges.filter(([t]) => t === "supersedes" || t === "resolves").map(([, x]) => x);
+    shown++; render(true);
+  } else { shown = 0; lastChanged = []; render(false); }
+});
+render(false);
+
+// ---------- Install tabs ----------
+const REL = "https://github.com/mdalog/mdalog/releases/latest/download";
+const platforms = [
+  { id: "mac", label: "macOS (Apple silicon)", code:
+`curl -fLO ${REL}/mdalog-macos-arm64
+curl -fLO ${REL}/SHA256SUMS
+shasum -a 256 --ignore-missing -c SHA256SUMS
+chmod +x mdalog-macos-arm64 && mv mdalog-macos-arm64 /usr/local/bin/mdalog
+xattr -d com.apple.quarantine /usr/local/bin/mdalog
+mdalog --version`, note: "The macOS binary is not notarized yet, which is why the quarantine flag is removed by hand." },
+  { id: "linux", label: "Linux x64", code:
+`curl -fLO ${REL}/mdalog-linux-x64
+curl -fLO ${REL}/SHA256SUMS
+sha256sum --ignore-missing -c SHA256SUMS
+chmod +x mdalog-linux-x64 && sudo mv mdalog-linux-x64 /usr/local/bin/mdalog
+mdalog --version`, note: "For ARM servers use <code>mdalog-linux-arm64</code> in place of <code>mdalog-linux-x64</code>." },
+  { id: "win", label: "Windows x64", code:
+`curl.exe -fLO ${REL}/mdalog-windows-x64.exe
+curl.exe -fLO ${REL}/SHA256SUMS
+Get-FileHash mdalog-windows-x64.exe -Algorithm SHA256
+.\\mdalog-windows-x64.exe --version`, note: "Compare the hash with the <code>mdalog-windows-x64.exe</code> line in <code>SHA256SUMS</code>." },
+  { id: "jar", label: "Java 21+", code:
+`curl -fLO ${REL}/mdalog.jar
+curl -fLO ${REL}/mdalog-mcp.jar
+alias mdalog='java -jar ~/mdalog.jar'
+mdalog --version`, note: "<code>mdalog.jar</code> is the CLI and <code>mdalog-mcp.jar</code> the MCP server. Both run on any OS with Java 21 or later." },
+];
+const tabs = document.getElementById("tabs");
+function selectTab(id) {
+  const p = platforms.find(x => x.id === id);
+  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === id)));
+  document.getElementById("install-code").textContent = p.code;
+  document.getElementById("note").innerHTML = p.note;
+  try { localStorage.setItem("mdalog-platform", id); } catch (e) {}
+}
+platforms.forEach(p => {
+  const b = document.createElement("button");
+  b.type = "button"; b.role = "tab"; b.id = "tab-" + p.id; b.dataset.id = p.id; b.textContent = p.label;
+  b.addEventListener("click", () => selectTab(p.id));
+  tabs.appendChild(b);
+});
+let initial = "mac";
+try { const s = localStorage.getItem("mdalog-platform"); if (s && platforms.some(p => p.id === s)) initial = s; } catch (e) {}
+selectTab(initial);
+
+// ---------- Copy buttons ----------
+function copy(btn, text) {
+  navigator.clipboard.writeText(text).then(() => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1500); })
+    .catch(() => { const r = document.createRange(); r.selectNodeContents(btn.nextElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; });
+}
+document.getElementById("copy-install").addEventListener("click", e => copy(e.currentTarget, document.getElementById("install-code").textContent));
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const lines = document.getElementById(b.dataset.copy).textContent.split("\n").filter(l => !l.trim().startsWith("#"));
+  copy(b, lines.join("\n").replace(/\s+#.*$/gm, "").trim());
+}));
+</script>
+</body>
+</html>

@@ -11,6 +11,8 @@
 
   <name>mdalog</name>
   <description>mdalog (MarkDownAppendLog): an append-only Markdown log of typed entries. Parser, fold, index, CLI and MCP server.</description>
+  <url>https://github.com/mdalog/mdalog</url>
+  <inceptionYear>2026</inceptionYear>
 
   <licenses>
     <license>
@@ -19,6 +21,30 @@
       <distribution>repo</distribution>
     </license>
   </licenses>
+
+  <developers>
+    <developer>
+      <name>Fabian Krüger</name>
+      <url>https://github.com/mdalog</url>
+    </developer>
+  </developers>
+
+  <scm>
+    <url>https://github.com/mdalog/mdalog</url>
+    <connection>scm:git:https://github.com/mdalog/mdalog.git</connection>
+    <developerConnection>scm:git:git@github.com:mdalog/mdalog.git</developerConnection>
+    <tag>HEAD</tag>
+  </scm>
+
+  <issueManagement>
+    <system>GitHub Issues</system>
+    <url>https://github.com/mdalog/mdalog/issues</url>
+  </issueManagement>
+
+  <ciManagement>
+    <system>GitHub Actions</system>
+    <url>https://github.com/mdalog/mdalog/actions</url>
+  </ciManagement>
 
   <modules>
     <module>mdalog</module>

@@ -8,6 +8,36 @@ permissions:
   contents: read
 
 jobs:
+  # Every commit in a pull request must carry a Signed-off-by trailer for its
+  # author's email (the DCO, see CONTRIBUTING.md). Merge commits are skipped.
+  dco:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Check sign-offs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            email=$(git show -s --format=%ae "$c")
+            if ! git show -s --format=%B "$c" | grep -i "^Signed-off-by:" | grep -qiF "<$email>"; then
+              echo "::error::$(git show -s --format='%h %s' "$c") has no Signed-off-by for <$email>"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Sign off with 'git commit -s', or fix a branch with 'git rebase --signoff $BASE'." >&2
+            exit 1
+          fi
+          echo "All commits are signed off."
+
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -17,7 +47,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn -B -ntp verify
+      - run: ./mvnw -B -ntp verify
 
   # Builds the linux-x64 CLI binary, runs the cold-start script against the
   # in-repo fixture root, and replays the conformance corpus through the native

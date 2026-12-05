@@ -1,0 +1,26 @@
+# Weekly version updates. Minor and patch bumps arrive as one grouped pull
+# request per ecosystem; majors (Spring Boot, Spring AI, Jackson 3) come one by
+# one, since they usually need code changes. The conformance goldens catch any
+# dependency bump that changes index output byte for byte.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+    groups:
+      maven-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']
