@@ -68,7 +68,7 @@
     <spring-ai.version>2.0.1</spring-ai.version>
     <json-schema-validator.version>3.0.0</json-schema-validator.version>
     <!-- ingest's LLM reranker only; mdalog and mdalog-cli stay free of it too. -->
-    <anthropic-java.version>2.34.0</anthropic-java.version>
+    <anthropic-java.version>3.16.0</anthropic-java.version>
 
     <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
     <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
