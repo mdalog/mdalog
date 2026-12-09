@@ -58,9 +58,10 @@ Download from the [latest release](https://github.com/mdalog/mdalog/releases/lat
 
 | Asset | For |
 |-------|-----|
-| `mdalog-linux-x64`, `mdalog-linux-arm64`, `mdalog-macos-arm64`, `mdalog-windows-x64.exe` | native CLI, no Java needed |
+| `mdalog-linux-x64`, `mdalog-linux-arm64`, `mdalog-macos-arm64`, `mdalog-macos-x64`, `mdalog-windows-x64.exe` | native CLI, no Java needed |
+| `mdalog-mcp-linux-x64`, `mdalog-mcp-linux-arm64`, `mdalog-mcp-macos-arm64`, `mdalog-mcp-macos-x64`, `mdalog-mcp-windows-x64.exe` | native MCP server, no Java needed |
 | `mdalog.jar` | the CLI on any OS with Java 21+ (`java -jar mdalog.jar`) |
-| `mdalog-mcp.jar` | the MCP server, Java 21+ |
+| `mdalog-mcp.jar` | the MCP server on any OS with Java 21+ |
 | `SHA256SUMS` | checksums of all of the above |
 
 For example, on Apple silicon:
@@ -192,15 +193,18 @@ are validated against that contract.
 log and write entries. The server binds to loopback only, refuses any other
 address and rejects cross-origin requests. Do not run it on a shared machine.
 
-## Native binary
+## Native binaries
 
 ```
-JAVA_HOME=<GraalVM CE 21> ./mvnw -B -ntp -Pnative -DskipTests -pl mdalog-cli -am package   # -> mdalog-cli/target/mdalog
+JAVA_HOME=<GraalVM 25> ./mvnw -B -ntp -Pnative -DskipTests package   # -> mdalog-cli/target/mdalog, mdalog-mcp/target/mdalog-mcp
 bash scripts/coldstart.sh mdalog-cli/target/mdalog mdalog/src/test/resources/fixtures/named-query 20 50 D-01
+bash scripts/mcp-smoke.sh mdalog-mcp/target/mdalog-mcp mdalog/src/test/resources/fixtures/named-query
 ```
 
 `scripts/coldstart.sh` measures the process start of `mdalog by-id` and fails
-when the median is over the budget (50 ms here). The `native` profile is off by
+when the median is over the budget (50 ms here). `scripts/mcp-smoke.sh` starts
+the server and checks that it answers an MCP `initialize`. Add
+`-pl mdalog-cli -am` to build the CLI alone. The `native` profile is off by
 default, and the JVM build does not need GraalVM.
 
 ## Conformance corpus
