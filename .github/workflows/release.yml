@@ -1,5 +1,5 @@
-# Release: pushing a tag `vX.Y.Z` builds the jars and one native `mdalog` per
-# platform, then publishes them as assets of a GitHub Release whose notes are
+# Release: pushing a tag `vX.Y.Z` builds the jars and, per platform, a native
+# `mdalog` (CLI) and `mdalog-mcp` (MCP server), then publishes them as assets of a GitHub Release whose notes are
 # that version's section of CHANGELOG.md.
 #
 # The POM on main stays at -SNAPSHOT. Each job sets the reactor version from the
@@ -50,9 +50,9 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # native-image does not cross-compile, so each platform is its own job.
-  # CLI only: the MCP server's native image needs GraalVM for JDK 23+ (see
-  # mdalog-mcp/pom.xml) and ships as a jar until it has its own smoke test here.
+  # native-image does not cross-compile, so each platform is its own job. Each
+  # builds both images with GraalVM for JDK 25; the MCP server's needs JDK 23+
+  # (see mdalog-mcp/pom.xml). The jars above stay Java 21 bytecode.
   native:
     name: native ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
@@ -60,10 +60,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { platform: linux-x64,   os: ubuntu-latest,    exe: mdalog,     asset: mdalog-linux-x64 }
-          - { platform: linux-arm64, os: ubuntu-24.04-arm, exe: mdalog,     asset: mdalog-linux-arm64 }
-          - { platform: macos-arm64, os: macos-latest,     exe: mdalog,     asset: mdalog-macos-arm64 }
-          - { platform: windows-x64, os: windows-latest,   exe: mdalog.exe, asset: mdalog-windows-x64.exe }
+          - { platform: linux-x64,   os: ubuntu-latest,    ext: '' }
+          - { platform: linux-arm64, os: ubuntu-24.04-arm, ext: '' }
+          - { platform: macos-arm64, os: macos-latest,     ext: '' }
+          - { platform: macos-x64,   os: macos-15-intel,   ext: '' }
+          - { platform: windows-x64, os: windows-latest,   ext: '.exe' }
     defaults:
       run:
         shell: bash
@@ -71,7 +72,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: graalvm/setup-graalvm@0426e2e191540e8514dff98dc52a5f5146a2a276 # v1
         with:
-          java-version: '21'
+          java-version: '25'
           distribution: 'graalvm-community'
           cache: maven
       # The runner's own Maven, not ./mvnw: the wrapper script needs unzip,
@@ -81,10 +82,10 @@ jobs:
         run: |
           mvn -B -ntp org.codehaus.mojo:versions-maven-plugin:2.23.0:set \
             -DnewVersion="${GITHUB_REF_NAME#v}" -DgenerateBackupPoms=false
-      - run: mvn -B -ntp -Pnative -DskipTests -pl mdalog-cli -am package
+      - run: mvn -B -ntp -Pnative -DskipTests package
       - name: Smoke test
         run: |
-          BIN="$GITHUB_WORKSPACE/mdalog-cli/target/${{ matrix.exe }}"
+          BIN="$GITHUB_WORKSPACE/mdalog-cli/target/mdalog${{ matrix.ext }}"
           "$BIN" --version
           cd mdalog/src/test/resources/fixtures/named-query
           "$BIN" graphs
@@ -97,10 +98,13 @@ jobs:
         run: bash scripts/conformance.sh
         env:
           MDALOG_ENGINE_BIN: ${{ github.workspace }}/mdalog-cli/target/mdalog
-      - name: Stage the binary
+      - name: MCP server smoke test
+        run: bash scripts/mcp-smoke.sh "mdalog-mcp/target/mdalog-mcp${{ matrix.ext }}" mdalog/src/test/resources/fixtures/named-query
+      - name: Stage the binaries
         run: |
           mkdir dist
-          cp "mdalog-cli/target/${{ matrix.exe }}" "dist/${{ matrix.asset }}"
+          cp "mdalog-cli/target/mdalog${{ matrix.ext }}" "dist/mdalog-${{ matrix.platform }}${{ matrix.ext }}"
+          cp "mdalog-mcp/target/mdalog-mcp${{ matrix.ext }}" "dist/mdalog-mcp-${{ matrix.platform }}${{ matrix.ext }}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: dist-${{ matrix.platform }}
@@ -124,7 +128,7 @@ jobs:
       - name: Checksums
         run: |
           cd dist
-          chmod +x mdalog-linux-* mdalog-macos-*
+          chmod +x mdalog-linux-* mdalog-macos-* mdalog-mcp-linux-* mdalog-mcp-macos-*
           sha256sum -- * > SHA256SUMS
           cat SHA256SUMS
       - name: Release notes from CHANGELOG.md
@@ -145,7 +149,7 @@ jobs:
             echo
             echo "### Install"
             echo
-            echo "Download the binary for your platform (or \`mdalog.jar\` for any OS with Java 21+) and check it against \`SHA256SUMS\`. See the README's Install section."
+            echo "Download the binary for your platform (or the jars for any OS with Java 21+) and check it against \`SHA256SUMS\`. See the README's Install section."
           } >> notes.md
           cat notes.md
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2

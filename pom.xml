@@ -75,9 +75,8 @@
     <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
     <maven-shade-plugin.version>3.6.0</maven-shade-plugin.version>
     <!--
-      Release native builds only (-Pnative in mdalog-cli and mdalog-mcp); last line compatible
-      with GraalVM CE 21. The plugin is; the mdalog-mcp profile is not, because Spring
-      Framework 7's AOT emits only the GraalVM for JDK 23+ reachability-metadata.json (see the
+      Release native builds only (-Pnative in mdalog-cli and mdalog-mcp). CI and the release
+      workflow build them with GraalVM for JDK 25; the mdalog-mcp profile needs JDK 23+ (see the
       note on that profile in mdalog-mcp/pom.xml).
     -->
     <native-maven-plugin.version>0.10.6</native-maven-plugin.version>

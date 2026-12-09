@@ -26,8 +26,9 @@ First public release.
   bound to loopback and validated against `entries-api-spec.json`.
 - Conformance corpus under `conformance/`, replayed by `mvn verify` and by
   `scripts/conformance.sh` against a built jar or native binary.
-- Release artifacts: `mdalog.jar`, `mdalog-mcp.jar` and native `mdalog`
-  binaries for linux-x64, linux-arm64, macos-arm64 and windows-x64.
+- Release artifacts: `mdalog.jar`, `mdalog-mcp.jar` and native `mdalog` and
+  `mdalog-mcp` binaries for linux-x64, linux-arm64, macos-arm64, macos-x64 and
+  windows-x64, built with GraalVM for JDK 25.
 
 [Unreleased]: https://github.com/mdalog/mdalog/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/mdalog/mdalog/releases/tag/v0.1.0

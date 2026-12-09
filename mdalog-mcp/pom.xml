@@ -86,12 +86,11 @@
       Spring Framework 7's AOT writes its metadata only as
       `META-INF/native-image/**/reachability-metadata.json` (the GraalVM for JDK 23+ format).
       GraalVM CE 21.0.2 skips that file silently, and the binary then fails on first run with
-      `AotInitializerNotFoundException`. Use a newer native-image, e.g. Oracle GraalVM 25:
+      `AotInitializerNotFoundException`. The release workflow uses GraalVM CE for JDK 25:
       `GRAALVM_HOME=<graalvm-25> JAVA_HOME=<graalvm-25> mvn -pl mdalog-mcp -am -Pnative clean package -DskipTests`.
 
       Off by default and out of `verify`: native-image takes minutes and does not cross-compile, so
-      it runs in release CI, one job per platform. mdalog-cli's profile does not need the newer
-      GraalVM (no Spring AOT; picocli writes the legacy format).
+      it runs in release CI, one job per platform, followed by scripts/mcp-smoke.sh.
     -->
     <profile>
       <id>native</id>
@@ -123,6 +122,10 @@
                 <enabled>true</enabled>
               </metadataRepository>
               <requiredVersion>22.3</requiredVersion>
+              <buildArgs>
+                <!-- Release binaries run on any CPU of the architecture, not only the builder's. -->
+                <buildArg>-march=compatibility</buildArg>
+              </buildArgs>
             </configuration>
             <executions>
               <execution>
