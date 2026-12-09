@@ -63,12 +63,12 @@ jobs:
           # coldstart_ms is the p50 budget for scripts/coldstart.sh. The product
           # budget is 50 ms and the Linux runners hold it with room (p50 9-24 ms).
           # Hosted macOS runners are shared and noisy: the same binary measured
-          # p50 18, 48, 60 and 82 ms across four runs, so their budget only
-          # catches a gross regression instead of blocking a release on a busy host.
+          # p50 18, 48, 60 and 82 ms across four runs, so their budget is 100 ms
+          # to keep a busy host from blocking a release.
           - { platform: linux-x64,   os: ubuntu-latest,    ext: '',     coldstart_ms: 50 }
           - { platform: linux-arm64, os: ubuntu-24.04-arm, ext: '',     coldstart_ms: 50 }
-          - { platform: macos-arm64, os: macos-latest,     ext: '',     coldstart_ms: 150 }
-          - { platform: macos-x64,   os: macos-15-intel,   ext: '',     coldstart_ms: 150 }
+          - { platform: macos-arm64, os: macos-latest,     ext: '',     coldstart_ms: 100 }
+          - { platform: macos-x64,   os: macos-15-intel,   ext: '',     coldstart_ms: 100 }
           - { platform: windows-x64, os: windows-latest,   ext: '.exe' }
     defaults:
       run:
