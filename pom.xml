@@ -60,20 +60,20 @@
     <!-- Reproducible builds: fixed entry timestamps in every jar. -->
     <project.build.outputTimestamp>2026-09-10T00:00:00Z</project.build.outputTimestamp>
 
-    <jackson.version>2.18.3</jackson.version>
-    <picocli.version>4.7.6</picocli.version>
+    <jackson.version>2.23.0</jackson.version>
+    <picocli.version>4.7.7</picocli.version>
     <junit.version>5.11.4</junit.version>
     <!-- Spring lives in mdalog-mcp only; mdalog and mdalog-cli stay Spring-free. -->
-    <spring-boot.version>4.1.1</spring-boot.version>
-    <spring-ai.version>2.0.1</spring-ai.version>
-    <json-schema-validator.version>3.0.0</json-schema-validator.version>
+    <spring-boot.version>4.2.0</spring-boot.version>
+    <spring-ai.version>2.1.0</spring-ai.version>
+    <json-schema-validator.version>3.0.9</json-schema-validator.version>
     <!-- ingest's LLM reranker only; mdalog and mdalog-cli stay free of it too. -->
     <anthropic-java.version>2.34.0</anthropic-java.version>
 
-    <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
-    <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
-    <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
-    <maven-shade-plugin.version>3.6.0</maven-shade-plugin.version>
+    <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+    <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+    <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+    <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
     <!--
       Release native builds only (-Pnative in mdalog-cli and mdalog-mcp). CI and the release
       workflow build them with GraalVM for JDK 25; the mdalog-mcp profile needs JDK 23+ (see the
