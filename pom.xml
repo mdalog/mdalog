@@ -62,7 +62,7 @@
 
     <jackson.version>2.23.0</jackson.version>
     <picocli.version>4.7.7</picocli.version>
-    <junit.version>5.11.4</junit.version>
+    <junit.version>6.1.3</junit.version>
     <!-- Spring lives in mdalog-mcp only; mdalog and mdalog-cli stay Spring-free. -->
     <spring-boot.version>4.2.0</spring-boot.version>
     <spring-ai.version>2.1.0</spring-ai.version>
