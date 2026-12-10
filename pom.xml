@@ -79,7 +79,7 @@
       workflow build them with GraalVM for JDK 25; the mdalog-mcp profile needs JDK 23+ (see the
       note on that profile in mdalog-mcp/pom.xml).
     -->
-    <native-maven-plugin.version>0.10.6</native-maven-plugin.version>
+    <native-maven-plugin.version>1.1.20</native-maven-plugin.version>
   </properties>
 
   <dependencyManagement>
