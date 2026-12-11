@@ -1,0 +1,49 @@
+# Pull request titles must be Conventional Commits. Pull requests are squash
+# merged with the title as the commit subject, and the release notes are
+# generated from those subjects (cliff.toml), so the title is the line that
+# appears in the notes:
+#
+#   feat, perf        -> New Features
+#   fix, revert       -> Bug Fixes
+#   docs              -> Documentation
+#   deps              -> Dependency Upgrades (Dependabot's `deps:` titles)
+#   build, ci, test, refactor, chore, style -> left out of the notes
+#   `!` after the type, e.g. `feat!: ...`  -> Breaking Changes
+#
+# pull_request_target so that it also runs for pull requests from forks. It only
+# reads the title: nothing from the pull request is checked out or executed.
+name: pr-title
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            docs
+            deps
+            build
+            ci
+            test
+            refactor
+            chore
+            revert
+            style
+          # The subject becomes a release-note line, which starts upper-cased
+          # anyway; this only rejects a title with nothing after the type.
+          subjectPattern: ^\S.*$
+          subjectPatternError: |
+            The title "{title}" needs a description after the type, e.g. "fix: keep CRLF line endings on append".
