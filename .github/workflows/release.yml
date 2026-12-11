@@ -52,6 +52,14 @@ jobs:
           prev="$(git tag --merged "$base" --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)"
           echo "Previous final release: ${prev:-none}"
           echo "args=${prev:+$prev..$end} $mode" >> "$GITHUB_OUTPUT"
+          echo "range=${prev:+$prev..}$end" >> "$GITHUB_OUTPUT"
+      - name: Commits left out of the notes
+        # A commit whose subject is not a Conventional Commit cannot be placed
+        # in a section and is dropped. Say which, rather than drop it silently;
+        # CI already fails on main when such a commit lands.
+        env:
+          RANGE: ${{ steps.range.outputs.range }}
+        run: bash scripts/check-commit-subject.sh --range "$RANGE" --warn
       - uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         id: cliff
         with:
