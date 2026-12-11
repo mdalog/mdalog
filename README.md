@@ -63,6 +63,7 @@ Download from the [latest release](https://github.com/mdalog/mdalog/releases/lat
 | `mdalog.jar` | the CLI on any OS with Java 21+ (`java -jar mdalog.jar`) |
 | `mdalog-mcp.jar` | the MCP server on any OS with Java 21+ |
 | `SHA256SUMS` | checksums of all of the above |
+| `mdalog-provenance.intoto.jsonl` | signed SLSA build provenance of all of the above (from the release after 0.1.0 on) |
 
 For example, on Apple silicon:
 
@@ -73,6 +74,13 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 chmod +x mdalog-macos-arm64 && mv mdalog-macos-arm64 /usr/local/bin/mdalog
 xattr -d com.apple.quarantine /usr/local/bin/mdalog   # the binary is not notarized
 mdalog --version
+```
+
+To check that a download was built by this repository's release workflow from
+a tagged commit, verify its provenance with the GitHub CLI:
+
+```
+gh attestation verify mdalog-macos-arm64 --repo mdalog/mdalog
 ```
 
 Changes per version are in [`CHANGELOG.md`](./CHANGELOG.md).

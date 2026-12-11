@@ -7,6 +7,13 @@ tool contract and the index layout may still change between minor versions.
 
 ## [Unreleased]
 
+### Added
+
+- Release assets carry signed SLSA build provenance: check a download with
+  `gh attestation verify <file> --repo mdalog/mdalog`, or offline against the
+  attached `mdalog-provenance.intoto.jsonl`.
+- CodeQL analysis of the Java sources and the workflows on every pull request.
+
 ## [0.1.0]
 
 First public release.

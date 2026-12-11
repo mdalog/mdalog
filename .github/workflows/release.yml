@@ -123,6 +123,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write      # Sigstore signing of the provenance attestation
+      attestations: write  # store it with the repository's attestations
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -136,6 +138,18 @@ jobs:
           chmod +x mdalog-linux-* mdalog-macos-* mdalog-mcp-linux-* mdalog-mcp-macos-*
           sha256sum -- * > SHA256SUMS
           cat SHA256SUMS
+      # SLSA build provenance for every asset, signed through Sigstore with this
+      # workflow's identity. `gh attestation verify <file> -R mdalog/mdalog`
+      # checks a download against it. The bundle is attached to the release as
+      # well, so it can be verified offline and without the GitHub API.
+      - id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - name: Attach the provenance bundle
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: cp "$BUNDLE" dist/mdalog-provenance.intoto.jsonl
       - name: Release notes from CHANGELOG.md
         # The section under `## [X.Y.Z]` up to the next `## [`. A tag without a
         # CHANGELOG section fails the release rather than shipping empty notes.
