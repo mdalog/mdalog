@@ -13,6 +13,31 @@ jobs:
   # So are Dependabot's own commits in a pull request Dependabot opened: it signs
   # off as support@github.com, which never matches its author address, and a bot
   # cannot certify the DCO anyway.
+  # Every commit that reaches main must have a Conventional Commit subject: the
+  # release notes are generated from these subjects (cliff.toml). Pull request
+  # titles are checked before merging (pr-title.yml); this catches what that
+  # cannot, such as a subject edited in the merge dialog. A failure here means a
+  # commit on main is missing from the next release notes.
+  commit-subjects:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check the pushed commit subjects
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$BEFORE" = 0000000000000000000000000000000000000000 ]; then
+            range="$AFTER^!"   # a new branch: only the pushed commit itself
+          else
+            range="$BEFORE..$AFTER"
+          fi
+          bash scripts/check-commit-subject.sh --range "$range"
+
   dco:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

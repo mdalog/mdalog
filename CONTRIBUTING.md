@@ -64,8 +64,18 @@ that CI checks.
 ## Pull requests
 
 - One topic per pull request. Rebase on `main` rather than merging it in.
-- Add a line under `[Unreleased]` in [`CHANGELOG.md`](./CHANGELOG.md) for
-  anything a user would notice.
+- The title is a [Conventional Commit](https://www.conventionalcommits.org/),
+  for example `fix: keep CRLF line endings on append`. Pull requests are squash
+  merged with the title as the commit subject, and the release notes are
+  generated from those subjects, so write the title as the line a user should
+  read. `feat` and `perf` appear under New Features, `fix` and `revert` under
+  Bug Fixes, `docs` under Documentation and `deps` under Dependency Upgrades;
+  `build`, `ci`, `test`, `refactor`, `chore` and `style` are left out. Mark a
+  breaking change with `!`, as in `feat!: rename entries.ask`. CI rejects
+  other titles; check yours first with
+  `bash scripts/check-commit-subject.sh "<title>"`.
+- Coding agents follow the same rules, written for them in
+  [`AGENTS.md`](./AGENTS.md).
 - Exit codes, the stderr error envelope, CLI flags, the index layout and the
   MCP contract are public interfaces. Call out any change to them.
 - CI must be green: `verify`, the native smoke test and the DCO check.

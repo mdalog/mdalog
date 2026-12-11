@@ -16,7 +16,7 @@
   <a href="https://mdalog.github.io/mdalog/">Website</a> ·
   <a href="./docs/format.md">Format spec</a> ·
   <a href="https://github.com/mdalog/mdalog/releases/latest">Download</a> ·
-  <a href="./CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/mdalog/mdalog/releases">Release notes</a>
 </p>
 
 <div align="center">
@@ -75,7 +75,7 @@ xattr -d com.apple.quarantine /usr/local/bin/mdalog   # the binary is not notari
 mdalog --version
 ```
 
-Changes per version are in [`CHANGELOG.md`](./CHANGELOG.md).
+The changes in each version are in its [release notes](https://github.com/mdalog/mdalog/releases).
 
 ## Build
 
@@ -216,17 +216,24 @@ through a built jar or native binary.
 
 ## Releasing
 
-1. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new
-   `## [X.Y.Z]` heading and add its compare link at the bottom.
-2. Optionally run the `release` workflow by hand (Actions → release → Run
-   workflow) as a dry run: it builds and smoke-tests every platform and
-   publishes nothing.
-3. Tag and push: `git tag -s vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`.
+Release notes are generated, not written. Each pull request title is a
+[Conventional Commit](https://www.conventionalcommits.org/) and becomes the
+squash commit's subject; at release time [git-cliff](https://git-cliff.org)
+turns the subjects since the previous release into the notes (see
+[`cliff.toml`](./cliff.toml) for which types appear in which section).
+
+1. Optionally run the `release` workflow by hand (Actions → release → Run
+   workflow) as a dry run. It builds and smoke-tests every platform, publishes
+   nothing, and its summary shows the release notes and the version to tag.
+   Locally, `git cliff --bumped-version` prints that version too.
+2. Tag and push: `git tag -s vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`.
 
 The tag sets the version (the POM on `main` stays at `-SNAPSHOT`), and
 `.github/workflows/release.yml` builds the jars and native binaries and
-publishes them with that CHANGELOG section as the release notes. A tag with a
-hyphen (`v0.2.0-rc.1`) becomes a pre-release.
+publishes them with the generated notes as the release body and as
+`release-notes.md`, then rebuilds the website. A tag with a hyphen
+(`v0.2.0-rc.1`) becomes a pre-release; the notes of the final release still
+cover everything since the previous final release.
 
 ## Licence
 

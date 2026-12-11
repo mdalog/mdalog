@@ -55,8 +55,9 @@ Tests sit next to their module under `src/test/java`; shared fixtures are in
   and usually a conformance case.
 - **Public interfaces:** CLI flags, exit codes (0 ok, 1 miss, 2 usage, 3
   infrastructure, 5 malformed index), the JSON error envelope on stderr, the
-  index layout and `entries-api-spec.json`. Call out any change to them in the
-  PR and in `CHANGELOG.md`.
+  index layout and `entries-api-spec.json`. A change that breaks one of them
+  gets `!` in the PR title (`feat!: ...`), which lists it under Breaking
+  Changes in the release notes.
 - **The MCP server's safety checks stay.** It is unauthenticated, so
   `LoopbackBindGuard` (loopback-only bind) and `OriginGuard` (rejects
   cross-origin requests) are its only protection. Do not loosen them, default
@@ -74,13 +75,38 @@ Tests sit next to their module under `src/test/java`; shared fixtures are in
   `native-smoke` and `dco`.
 - One topic per PR. Rebase on `main` rather than merging it in. Fill in
   [the PR template](./.github/pull_request_template.md).
-- Add a line under `## [Unreleased]` in [`CHANGELOG.md`](./CHANGELOG.md) for
-  anything a user would notice.
+- Pull requests are **squash merged**: the PR title becomes the one commit
+  subject on `main`, and the release notes are generated from those subjects
+  by git-cliff ([`cliff.toml`](./cliff.toml)). Nobody edits the notes by hand,
+  so the title is exactly what users read. There is no `CHANGELOG.md`; do not
+  add one, and do not put release-note text in PRs, commits or the README.
+- The title must be a Conventional Commit, `<type>[(<scope>)][!]: <description>`:
+
+  | Type | Appears in the release notes under |
+  |------|-------------------------------------|
+  | `feat`, `perf` | New Features |
+  | `fix`, `revert` | Bug Fixes |
+  | `docs` | Documentation |
+  | `deps` | Dependency Upgrades |
+  | `build`, `ci`, `test`, `refactor`, `chore`, `style` | (left out) |
+
+  Write the description for a user of mdalog: what changes for them, not how
+  the code changed. Lower-case scope, no full stop, at most 100 characters.
+  Pick the type by what the user gets: a change only to CI, the website or the
+  build is not a feature. Check it with the same script CI runs:
+  `bash scripts/check-commit-subject.sh "fix: keep CRLF line endings on append"`.
+  If you change the allowed types, change that script, `cliff.toml` and this
+  table together. To preview the next release's notes, run
+  `GITHUB_TOKEN=$(gh auth token) git cliff --unreleased --bump`.
 - Larger changes (a new command, a format change, a new MCP operation): open
   an issue first, as [`CONTRIBUTING.md`](./CONTRIBUTING.md) asks.
 - Do not edit `.github/workflows/release.yml`, `docs/brand/` or version
   numbers unless the task is about them. Releases are cut by maintainers with
   a tag.
+- In workflows, pin every GitHub Action to a full commit SHA with a version
+  comment (`uses: actions/checkout@<sha> # v7.0.1`), and never pass untrusted
+  text (PR titles, branch names, issue text) into a `run:` script directly;
+  pass it through `env:`.
 
 ## Using mdalog as an agent
 

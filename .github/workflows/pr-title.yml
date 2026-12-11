@@ -1,0 +1,39 @@
+# Pull request titles must be Conventional Commits. Pull requests are squash
+# merged with the title as the commit subject, and the release notes are
+# generated from those subjects (cliff.toml), so the title is the line that
+# appears in the notes:
+#
+#   feat, perf        -> New Features
+#   fix, revert       -> Bug Fixes
+#   docs              -> Documentation
+#   deps              -> Dependency Upgrades (Dependabot's `deps:` titles)
+#   build, ci, test, refactor, chore, style -> left out of the notes
+#   `!` after the type, e.g. `feat!: ...`  -> Breaking Changes
+#
+# The rule itself is scripts/check-commit-subject.sh, the same script
+# contributors and coding agents run before opening a pull request (AGENTS.md)
+# and that ci.yml runs on every commit reaching main.
+#
+# pull_request_target so that it also runs for pull requests from forks. It
+# checks out the base branch, never the pull request's code, and passes the
+# title through the environment rather than into the script text.
+name: pr-title
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  conventional-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: bash scripts/check-commit-subject.sh "$TITLE"
