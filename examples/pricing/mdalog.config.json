@@ -1,0 +1,11 @@
+{
+  "defaultGraph": "sdlc",
+  "graphs": {
+    "sdlc": {
+      "types": { "decision": "D", "principle": "P", "question": "Q", "finding": "F", "thesis": "T", "observation": "O" },
+      "sources": ["docs/log.md"],
+      "shardDir": "docs/log",
+      "index": "index/entries.json"
+    }
+  }
+}

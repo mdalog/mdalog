@@ -1,0 +1,5 @@
+# Files that trying the example creates; the example itself is mdalog.config.json and docs/log.md.
+index/
+docs/log/
+docs/entry-identity/
+.workflow/
