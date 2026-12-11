@@ -1,7 +1,5 @@
 package com.mdalog.mcp;
 
-import com.anthropic.client.AnthropicClient;
-import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.modelcontextprotocol.server.McpServer;
@@ -139,17 +137,12 @@ public class MdalogMcpConfiguration {
     }
 
     /**
-     * The client {@code ClaudeReranker} uses. {@code fromEnv()} resolves credentials lazily, so the
-     * bean can be created without them; only an {@code entries.ingest} call needs them.
+     * The Claude reranker. It reads its credentials at call time, so the bean can be created without
+     * them; only an {@code entries.ingest} call needs them.
      */
     @Bean
-    AnthropicClient anthropicClient() {
-        return AnthropicOkHttpClient.fromEnv();
-    }
-
-    @Bean
-    Reranker claudeReranker(AnthropicClient client) {
-        return new ClaudeReranker(client);
+    Reranker claudeReranker() {
+        return ClaudeReranker.fromEnv();
     }
 
     /**
