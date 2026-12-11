@@ -123,10 +123,13 @@ This release contains no user-visible changes.
 {% endif -%}
 {% endfor -%}
 
+{#- Thanks go to the authors of the changes listed above, as in Spring Boot's
+    notes; commits left out of the notes (ci, build, ...) do not count. -#}
 {%- set_global people = [] -%}
-{%- for contributor in github.contributors | default(value=[]) -%}
-  {%- if contributor.username and not contributor.username is ending_with("[bot]") and contributor.username != "web-flow" -%}
-    {%- set_global people = people | concat(with="@" ~ contributor.username) -%}
+{%- for commit in commits -%}
+  {%- set username = commit.remote.username | default(value="") -%}
+  {%- if username and not username is ending_with("[bot]") and username != "web-flow" -%}
+    {%- set_global people = people | concat(with="@" ~ username) -%}
   {%- endif -%}
 {%- endfor -%}
 {%- set people = people | unique %}
