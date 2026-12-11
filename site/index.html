@@ -20,162 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: ledger-paper page; hero pairs the thesis with a live log + fold demo; sections below run in one 1080px column. */
-:root {
-  --paper: #F5F6F9;
-  --plate: #FFFFFF;
-  --ink: #141A2E;
-  --ink-2: #4F5774;
-  --rule: #DCE0EA;
-  --accent: #2F4BFF;
-  --accent-soft: rgba(47,75,255,.09);
-  --on-accent: #FFFFFF;
-  --code-bg: #EEF0F5;
-  --open: #9A5B00; --open-bg: #FFF1D6;
-  --resolved: #17704A; --resolved-bg: #DDF4E8;
-  --settled: #2B3350; --settled-bg: #E6E9F2;
-  --reversed: #7A8099; --reversed-bg: transparent;
-  --mark-ink: var(--ink); --mark-accent: var(--accent);
-  --f-display: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-code: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #0D1020; --plate: #151A2E; --ink: #E7EAF3; --ink-2: #9CA4C2; --rule: #262C46;
-  --accent: #8B9CFF; --accent-soft: rgba(139,156,255,.12); --on-accent: #0D1020; --code-bg: #111528;
-  --open: #F5B451; --open-bg: rgba(245,180,81,.14);
-  --resolved: #5FD39A; --resolved-bg: rgba(95,211,154,.13);
-  --settled: #C9CFE4; --settled-bg: rgba(201,207,228,.1);
-  --reversed: #7D84A0; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --paper: #0D1020; --plate: #151A2E; --ink: #E7EAF3; --ink-2: #9CA4C2; --rule: #262C46;
-  --accent: #8B9CFF; --accent-soft: rgba(139,156,255,.12); --on-accent: #0D1020; --code-bg: #111528;
-  --open: #F5B451; --open-bg: rgba(245,180,81,.14);
-  --resolved: #5FD39A; --resolved-bg: rgba(95,211,154,.13);
-  --settled: #C9CFE4; --settled-bg: rgba(201,207,228,.1);
-  --reversed: #7D84A0; color-scheme: dark }
-
-* { box-sizing: border-box }
-:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px) }
-html { scroll-behavior: smooth }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
-body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--f-body); margin: 0 }
-.in { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
-a { color: var(--accent); text-underline-offset: 3px }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -.025em }
-h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.1; font-weight: 700 }
-h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; font-weight: 600 }
-h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em }
-p { margin: 0 }
-.eyebrow { font-family: var(--f-code); font-size: 13px; letter-spacing: .06em; color: var(--ink-2) }
-code, pre, kbd { font-family: var(--f-code) }
-:not(pre) > code { font-size: .88em; background: var(--code-bg); padding: .1em .35em; border-radius: 3px }
-
-/* Header */
-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper) }
-header .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink) }
-.brand svg { height: 28px; width: auto }
-nav { display: flex; gap: 22px; font-size: 15px }
-nav a { color: var(--ink-2); text-decoration: none }
-nav a:hover { color: var(--ink) }
-@media (max-width: 640px) { nav .opt { display: none } }
-
-/* Hero */
-.hero { padding-block: 64px 72px }
-.hero .in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: start }
-.thesis { display: grid; gap: 22px; padding-top: 12px }
-.thesis p.sub { font-size: 19px; color: var(--ink-2); max-width: 46ch }
-.ctas { display: flex; gap: 12px; flex-wrap: wrap }
-.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--f-body); text-decoration: none; padding: 11px 18px; border-radius: 5px; border: 1px solid var(--rule); color: var(--ink); background: var(--plate); cursor: pointer }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
-.btn:hover { border-color: var(--accent) }
-.btn.primary:hover { filter: brightness(1.08) }
-.meta { font-family: var(--f-code); font-size: 13px; color: var(--ink-2) }
-@media (max-width: 900px) { .hero .in { grid-template-columns: 1fr } }
-
-/* Demo */
-.demo { background: var(--plate); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; box-shadow: 0 20px 50px -30px rgba(20,26,46,.35) }
-.pane-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--rule); font-family: var(--f-code); font-size: 12.5px; color: var(--ink-2) }
-.pane-h b { color: var(--ink); font-weight: 500 }
-.src { overflow-x: auto; background: var(--code-bg); }
-.src ol { list-style: none; margin: 0; padding: 10px 0; font-family: var(--f-code); font-size: 12.5px; line-height: 1.85; min-width: max-content }
-.src li { display: grid; grid-template-columns: 2.2em 1.4em 1fr; padding-right: 16px; white-space: pre }
-.src .ln { text-align: right; color: var(--reversed); font-variant-numeric: tabular-nums; padding-right: .6em; user-select: none }
-.src .gut { color: var(--accent); font-weight: 500; user-select: none }
-.src li.new { background: var(--accent-soft) }
-.src li.new.enter { animation: append .5s ease-out }
-@keyframes append { from { background: color-mix(in srgb, var(--accent) 30%, transparent) } }
-@media (prefers-reduced-motion: reduce) { .src li.new.enter { animation: none } }
-.src .id { color: var(--ink); font-weight: 500 }
-.src .edge { color: var(--accent) }
-.src .pipe { color: var(--reversed) }
-.fold { list-style: none; margin: 0; padding: 6px 0 }
-.fold li { display: grid; grid-template-columns: 4.2em minmax(0,1fr) auto; gap: 12px; align-items: baseline; padding: 8px 14px; border-top: 1px solid var(--rule) }
-.fold li:first-child { border-top: 0 }
-.fold .fid { font-family: var(--f-display); font-weight: 600; font-size: 13px }
-.fold .txt { font-size: 14.5px; line-height: 1.45; min-width: 0 }
-.fold .note { display: block; font-family: var(--f-code); font-size: 12px; color: var(--ink-2); margin-top: 2px }
-.fold li.reversed .fid, .fold li.reversed .txt > span:first-child { color: var(--reversed); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--reversed) 60%, transparent) }
-.fold li.changed { animation: flash .9s ease-out }
-@keyframes flash { from { background: var(--accent-soft) } }
-@media (prefers-reduced-motion: reduce) { .fold li.changed { animation: none } }
-.pill { font-family: var(--f-code); font-size: 11.5px; padding: 2px 8px; border-radius: 99px; white-space: nowrap; border: 1px solid transparent }
-.pill.settled { color: var(--settled); background: var(--settled-bg) }
-.pill.open { color: var(--open); background: var(--open-bg) }
-.pill.resolved { color: var(--resolved); background: var(--resolved-bg) }
-.pill.reversed { color: var(--reversed); border-color: var(--rule) }
-.step { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; border-top: 1px solid var(--rule); flex-wrap: wrap }
-.step p { font-size: 14px; color: var(--ink-2); flex: 1 1 240px; min-width: 0 }
-.step p b { color: var(--ink); font-weight: 600 }
-.step .btn { padding: 8px 14px; font-size: 14px }
-
-/* Sections */
-section.band { padding-block: 72px; border-top: 1px solid var(--rule) }
-.head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 64ch }
-.head p { color: var(--ink-2) }
-.props { display: grid; gap: 28px 40px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) }
-.prop { display: grid; gap: 8px; align-content: start }
-.prop p { color: var(--ink-2); font-size: 16px }
-.prop .k { font-family: var(--f-code); font-size: 12.5px; color: var(--accent) }
-
-.types { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden }
-.type { background: var(--plate); padding: 18px; display: grid; gap: 6px; align-content: start }
-.type .l { font-family: var(--f-display); font-size: 30px; font-weight: 700; line-height: 1; color: var(--accent) }
-.type .n { font-family: var(--f-code); font-size: 13px; color: var(--ink) }
-.type p { font-size: 14.5px; color: var(--ink-2); line-height: 1.45 }
-
-.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--plate); margin-top: 28px }
-table { border-collapse: collapse; width: 100%; font-size: 15px }
-th, td { text-align: left; padding: 11px 16px; border-top: 1px solid var(--rule); vertical-align: top }
-thead th { border-top: 0; font-family: var(--f-code); font-weight: 500; font-size: 12.5px; color: var(--ink-2); letter-spacing: .04em }
-td:first-child { font-family: var(--f-code); color: var(--accent); white-space: nowrap }
-td:last-child { color: var(--ink-2) }
-
-.split { display: grid; gap: 40px; grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
-@media (max-width: 860px) { .split { grid-template-columns: 1fr } }
-.col { display: grid; gap: 16px; align-content: start; min-width: 0 }
-.col > p { color: var(--ink-2) }
-.code { position: relative; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 8px; min-width: 0 }
-.code pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.7 }
-.code .c { color: var(--reversed) }
-.code .copy { position: absolute; top: 8px; right: 8px; font: 500 12px var(--f-body); padding: 4px 10px; border-radius: 4px; border: 1px solid var(--rule); background: var(--plate); color: var(--ink-2); cursor: pointer }
-.code .copy:hover { color: var(--accent); border-color: var(--accent) }
-
-.tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--rule) }
-.tabs button { font: 500 14px var(--f-body); padding: 9px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); cursor: pointer; margin-bottom: -1px }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent) }
-.assets { font-size: 15px; color: var(--ink-2) }
-.assets code { white-space: nowrap }
-.warn { border-left: 3px solid var(--open); padding: 10px 14px; background: var(--open-bg); border-radius: 0 6px 6px 0; font-size: 15px; color: var(--ink) }
-
-footer { border-top: 1px solid var(--rule); padding-block: 36px 48px; font-size: 14.5px; color: var(--ink-2) }
-footer .in { display: flex; gap: 20px 32px; justify-content: space-between; flex-wrap: wrap; align-items: center }
-footer nav { flex-wrap: wrap; gap: 16px 22px }
-</style>
+<link rel="stylesheet" href="site.css">
+<link rel="alternate" type="application/atom+xml" title="mdalog releases" href="/releases/feed.xml">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -203,6 +49,7 @@ footer nav { flex-wrap: wrap; gap: 16px 22px }
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#install">Install</a>
       <a href="https://github.com/mdalog/mdalog/blob/main/docs/format.md">Format spec</a>
+      <a class="opt" href="/releases/">Releases</a>
       <a href="https://github.com/mdalog/mdalog">GitHub</a>
     </nav>
   </div>
@@ -330,7 +177,7 @@ mdalog validate              <span class="c"># audit the supersession lineage</s
   <div class="in">
     <span>mdalog is MIT licensed. Contributions are signed off under the DCO.</span>
     <nav aria-label="Footer">
-      <a href="https://github.com/mdalog/mdalog/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="/releases/">Changelog</a>
       <a href="https://github.com/mdalog/mdalog/blob/main/CONTRIBUTING.md">Contributing</a>
       <a href="https://github.com/mdalog/mdalog/blob/main/SECURITY.md">Security</a>
       <a href="https://github.com/mdalog/mdalog/releases">Releases</a>
