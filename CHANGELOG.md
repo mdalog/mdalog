@@ -7,6 +7,16 @@ tool contract and the index layout may still change between minor versions.
 
 ## [Unreleased]
 
+### Added
+
+- Guides: `docs/getting-started.md`, `docs/configuration.md` and `docs/mcp.md`
+  (client setup for Claude Code, Cursor and VS Code), and a runnable example
+  under `examples/pricing/`.
+
+### Changed
+
+- `mdalog add --help` explains the workflow id format.
+
 ## [0.1.0]
 
 First public release.

@@ -54,7 +54,9 @@ public final class AddCommand implements Callable<Integer> {
     String relationships;
 
     @Option(names = "--workflow-id", paramLabel = "<id>", defaultValue = "${env:WORKFLOW_ID}",
-            description = "Workflow id <slug>-<6-char-suffix> (default: WORKFLOW_ID env).")
+            description = "Workflow id <slug>-<suffix>, e.g. pricing-7K2M9Q: lowercase words joined by hyphens, "
+                    + "then six Crockford base-32 characters (0-9, A-Z without I, L, O, U), one per writer. "
+                    + "Default: WORKFLOW_ID env.")
     String workflowId;
 
     @Option(names = "--workflow-dir", paramLabel = "<path>", description = "Intent journal dir (default: <scope>/.workflow/<id>).")

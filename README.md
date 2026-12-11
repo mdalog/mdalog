@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://mdalog.github.io/mdalog/">
+  <a href="https://mdalog.com/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/brand/mdalog-logo-dark.svg">
       <img src="docs/brand/mdalog-logo.svg" alt="mdalog" width="320">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://mdalog.github.io/mdalog/">Website</a> ·
+  <a href="https://mdalog.com/">Website</a> ·
   <a href="./docs/format.md">Format spec</a> ·
   <a href="https://github.com/mdalog/mdalog/releases/latest">Download</a> ·
   <a href="./CHANGELOG.md">Changelog</a>
@@ -111,21 +111,41 @@ A log is a Markdown file with one entry per bullet or table row:
 Save it as `docs/log.md` in a git repository, then:
 
 ```
-alias mdalog='java -jar /path/to/mdalog-cli/target/mdalog.jar'
-
-mdalog build --out index/entries.json     # generate the index from the Markdown
+mdalog build                              # generate the index from the Markdown
 mdalog by-id D-02                         # one entry, with its resolved links
 mdalog by-status open                     # every open entry
 mdalog referencing D-01                   # who cites D-01
-mdalog add --type decision --workflow-id pricing-ABC123 \
-    --content "Prices are shown with two decimals, see D-01." \
-    --relationships references:D-01       # append a new entry
 mdalog validate                           # audit the supersession lineage
+```
+
+To append entries from a script or an agent, give each writer a workflow id,
+a slug plus six random Crockford base-32 characters:
+
+```
+export WORKFLOW_ID="pricing-$(LC_ALL=C tr -dc '0-9A-HJKMNP-TV-Z' </dev/urandom | head -c 6)"
+mdalog add --type decision \
+    --content "Prices are shown with two decimals, see D-01." \
+    --relationships references:D-01
 ```
 
 `mdalog add` appends one row to `docs/log/<workflow-id>.md`, records its
 identity under `docs/entry-identity/`, and prints
 `{"id","intent_id","status","identity"}`.
+
+Without a config file each build also looks for `docs/sdlc-design.md` and
+`docs/tech-spec.md` and warns that they are missing. Add an
+`mdalog.config.json` to name your own files; see
+[Getting started](./docs/getting-started.md).
+
+## Documentation
+
+| Guide | For |
+|-------|-----|
+| [Getting started](./docs/getting-started.md) | your first log, queries, superseding, appending with a workflow id |
+| [Configuration](./docs/configuration.md) | `mdalog.config.json`, several graphs, environment variables, which files to commit |
+| [MCP server](./docs/mcp.md) | running the server and connecting Claude Code, Cursor or VS Code |
+| [Example](./examples/pricing/README.md) | a complete pricing log to copy or run in place |
+| [Format specification](./docs/format.md) | the normative rules: row forms, statuses, typed edges, the fold, identity |
 
 ## Command line
 
@@ -188,6 +208,9 @@ The `entries.*` operations (`query`, `fold`, `occurrences`, `referenced_in`,
 Streamable HTTP. Requests and results of the operations declared in
 [`entries-api-spec.json`](./mdalog-mcp/src/main/resources/com/mdalog/mcp/entries-api-spec.json)
 are validated against that contract.
+
+[MCP server](./docs/mcp.md) shows how to connect Claude Code, Cursor and
+VS Code, and lists the tools.
 
 **The endpoint is unauthenticated.** Any process that can reach it can read the
 log and write entries. The server binds to loopback only, refuses any other
