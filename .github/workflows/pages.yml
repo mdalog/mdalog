@@ -1,6 +1,11 @@
 # Website: publishes site/ plus the brand assets from docs/brand/ to GitHub
 # Pages on every push to main that touches them. The page is static HTML with
-# no build step; this job only assembles the files.
+# no build tool; this job assembles the files and renders /releases/ (page and
+# Atom feed) from the GitHub Releases with scripts/site-releases.py.
+#
+# Releases created by the release workflow use GITHUB_TOKEN and so trigger no
+# other workflow; that workflow runs `gh workflow run pages.yml` itself. The
+# release trigger below covers releases published by hand.
 #
 # One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
 name: pages
@@ -8,7 +13,9 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'docs/brand/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'docs/brand/**', 'scripts/site-releases.py', '.github/workflows/pages.yml']
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -32,6 +39,15 @@ jobs:
           cp docs/brand/favicon.ico          _site/favicon.ico
           cp docs/brand/mdalog-mark-180.png  _site/apple-touch-icon.png
           cp docs/brand/social-preview.png   _site/social-preview.png
+          rm _site/releases.template.html
+      - name: Render the releases page and feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp -H "Accept: application/vnd.github.html+json" \
+            "repos/${GITHUB_REPOSITORY}/releases" > "${RUNNER_TEMP}/releases.json"
+          python3 scripts/site-releases.py "${RUNNER_TEMP}/releases.json" _site site/releases.template.html
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
 
   deploy:
