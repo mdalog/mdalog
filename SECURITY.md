@@ -15,6 +15,21 @@ ask otherwise.
 
 Until 1.0.0, only the latest release receives security fixes.
 
+## Verifying a release
+
+Every release asset after 0.1.0 has signed build provenance, issued through
+Sigstore to `.github/workflows/release.yml` at the tagged commit:
+
+```
+gh attestation verify <downloaded-file> --repo mdalog/mdalog
+```
+
+The same bundle is attached to each release as
+`mdalog-provenance.intoto.jsonl` for offline verification
+(`gh attestation verify <file> --bundle mdalog-provenance.intoto.jsonl --repo mdalog/mdalog`).
+`SHA256SUMS` only guards against a broken download; the provenance shows who
+built the file and from which source.
+
 ## Security model
 
 Things that are by design, and how mdalog guards them:
