@@ -172,3 +172,6 @@ footer nav { flex-wrap: wrap; gap: 16px 22px }
 .release .gh { font-size: 15px; margin-top: 18px }
 .release .gh a { font-weight: 500 }
 .empty { color: var(--ink-2) }
+
+/* 404 page */
+section.band.notfound { border-top: 0; padding-block: 96px 120px }

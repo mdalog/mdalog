@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://mdalog.github.io/mdalog/">
+  <a href="https://mdalog.com/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/brand/mdalog-logo-dark.svg">
       <img src="docs/brand/mdalog-logo.svg" alt="mdalog" width="320">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://mdalog.github.io/mdalog/">Website</a> ·
+  <a href="https://mdalog.com/">Website</a> ·
   <a href="./docs/format.md">Format spec</a> ·
   <a href="https://github.com/mdalog/mdalog/releases/latest">Download</a> ·
   <a href="https://github.com/mdalog/mdalog/releases">Release notes</a>

@@ -12,8 +12,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="mdalog">
 <meta property="og:description" content="A decision log that only grows. Typed Markdown entries in git, with a CLI and an MCP server.">
-<meta property="og:url" content="https://mdalog.github.io/mdalog/">
-<meta property="og:image" content="https://mdalog.github.io/mdalog/social-preview.png">
+<link rel="canonical" href="https://mdalog.com/">
+<meta property="og:url" content="https://mdalog.com/">
+<meta property="og:image" content="https://mdalog.com/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
@@ -129,8 +130,8 @@
     <div class="in">
       <div class="head">
         <span class="eyebrow">Install</span>
-        <h2>One binary, checked against SHA256SUMS.</h2>
-        <p>Native binaries need no Java. The jars run anywhere with Java 21 or later. Every asset is on the <a href="https://github.com/mdalog/mdalog/releases/latest">latest release</a>.</p>
+        <h2>Native binaries, checked against SHA256SUMS.</h2>
+        <p>Native binaries of the CLI and the MCP server need no Java. The jars run anywhere with Java 21 or later. Every asset is on the <a href="https://github.com/mdalog/mdalog/releases/latest">latest release</a>.</p>
       </div>
       <div class="col">
         <div class="tabs" role="tablist" aria-label="Platform" id="tabs"></div>
@@ -164,9 +165,11 @@ mdalog validate              <span class="c"># audit the supersession lineage</s
         <span class="eyebrow">MCP server</span>
         <h2>Give coding agents the same log.</h2>
         <p>The <code>entries.*</code> operations (<code>query</code>, <code>fold</code>, <code>add</code>, <code>commit_bundle</code>, <code>ask</code> and the ingest operations) are MCP tools over Streamable HTTP, validated against a published contract.</p>
-        <div class="code"><button class="copy" type="button" data-copy="mcp">Copy</button><pre id="mcp">java -jar mdalog-mcp.jar \
-  --mdalog.mcp.repo-root=.
-<span class="c"># → POST http://127.0.0.1:3737/mcp</span></pre></div>
+        <div class="code"><button class="copy" type="button" data-copy="mcp">Copy</button><pre id="mcp">mdalog-mcp --mdalog.mcp.repo-root=.
+<span class="c"># or: java -jar mdalog-mcp.jar --mdalog.mcp.repo-root=.</span>
+<span class="c"># → POST http://127.0.0.1:3737/mcp</span>
+
+claude mcp add --transport http mdalog http://127.0.0.1:3737/mcp</pre></div>
         <p class="warn">The endpoint has no authentication. Any process that can reach it can read the log and write entries, so don't run it on a shared machine.</p>
       </div>
     </div>
@@ -251,22 +254,39 @@ const REL = "https://github.com/mdalog/mdalog/releases/latest/download";
 const platforms = [
   { id: "mac", label: "macOS (Apple silicon)", code:
 `curl -fLO ${REL}/mdalog-macos-arm64
+curl -fLO ${REL}/mdalog-mcp-macos-arm64
 curl -fLO ${REL}/SHA256SUMS
 shasum -a 256 --ignore-missing -c SHA256SUMS
-chmod +x mdalog-macos-arm64 && mv mdalog-macos-arm64 /usr/local/bin/mdalog
-xattr -d com.apple.quarantine /usr/local/bin/mdalog
-mdalog --version`, note: "The macOS binary is not notarized yet, which is why the quarantine flag is removed by hand." },
+chmod +x mdalog-macos-arm64 mdalog-mcp-macos-arm64
+mv mdalog-macos-arm64 /usr/local/bin/mdalog
+mv mdalog-mcp-macos-arm64 /usr/local/bin/mdalog-mcp
+xattr -d com.apple.quarantine /usr/local/bin/mdalog /usr/local/bin/mdalog-mcp
+mdalog --version`, note: "<code>mdalog</code> is the CLI and <code>mdalog-mcp</code> the MCP server; skip the second if you only need the CLI. The macOS binaries are not notarized yet, which is why the quarantine flag is removed by hand." },
+  { id: "mac-intel", label: "macOS (Intel)", code:
+`curl -fLO ${REL}/mdalog-macos-x64
+curl -fLO ${REL}/mdalog-mcp-macos-x64
+curl -fLO ${REL}/SHA256SUMS
+shasum -a 256 --ignore-missing -c SHA256SUMS
+chmod +x mdalog-macos-x64 mdalog-mcp-macos-x64
+mv mdalog-macos-x64 /usr/local/bin/mdalog
+mv mdalog-mcp-macos-x64 /usr/local/bin/mdalog-mcp
+xattr -d com.apple.quarantine /usr/local/bin/mdalog /usr/local/bin/mdalog-mcp
+mdalog --version`, note: "<code>mdalog</code> is the CLI and <code>mdalog-mcp</code> the MCP server; skip the second if you only need the CLI. The macOS binaries are not notarized yet, which is why the quarantine flag is removed by hand." },
   { id: "linux", label: "Linux x64", code:
 `curl -fLO ${REL}/mdalog-linux-x64
+curl -fLO ${REL}/mdalog-mcp-linux-x64
 curl -fLO ${REL}/SHA256SUMS
 sha256sum --ignore-missing -c SHA256SUMS
-chmod +x mdalog-linux-x64 && sudo mv mdalog-linux-x64 /usr/local/bin/mdalog
-mdalog --version`, note: "For ARM servers use <code>mdalog-linux-arm64</code> in place of <code>mdalog-linux-x64</code>." },
+chmod +x mdalog-linux-x64 mdalog-mcp-linux-x64
+sudo mv mdalog-linux-x64 /usr/local/bin/mdalog
+sudo mv mdalog-mcp-linux-x64 /usr/local/bin/mdalog-mcp
+mdalog --version`, note: "For ARM servers use <code>mdalog-linux-arm64</code> and <code>mdalog-mcp-linux-arm64</code>. Skip the <code>mdalog-mcp</code> lines if you only need the CLI." },
   { id: "win", label: "Windows x64", code:
 `curl.exe -fLO ${REL}/mdalog-windows-x64.exe
+curl.exe -fLO ${REL}/mdalog-mcp-windows-x64.exe
 curl.exe -fLO ${REL}/SHA256SUMS
-Get-FileHash mdalog-windows-x64.exe -Algorithm SHA256
-.\\mdalog-windows-x64.exe --version`, note: "Compare the hash with the <code>mdalog-windows-x64.exe</code> line in <code>SHA256SUMS</code>." },
+Get-FileHash mdalog-windows-x64.exe, mdalog-mcp-windows-x64.exe -Algorithm SHA256
+.\\mdalog-windows-x64.exe --version`, note: "Compare each hash with its line in <code>SHA256SUMS</code>. <code>mdalog-mcp-windows-x64.exe</code> is the MCP server; skip it if you only need the CLI." },
   { id: "jar", label: "Java 21+", code:
 `curl -fLO ${REL}/mdalog.jar
 curl -fLO ${REL}/mdalog-mcp.jar
