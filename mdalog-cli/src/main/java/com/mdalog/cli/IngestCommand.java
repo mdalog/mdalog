@@ -25,9 +25,9 @@ import picocli.CommandLine.Parameters;
 
 /**
  * {@code mdalog ingest --corpus-id <slug> --reranker-cmd <cmd> [<file>]}: the CLI entry point onto
- * {@link IngestOp} for use without an MCP client. mdalog-cli stays free of the Anthropic SDK (root
- * pom.xml), so {@code --reranker-cmd} names an external program that {@link ExternalReranker} runs
- * once per decision.
+ * {@link IngestOp} for use without an MCP client. mdalog-cli has no model client of its own, so
+ * {@code --reranker-cmd} names an external program that {@link ExternalReranker} runs once per
+ * decision.
  *
  * <p>The confirm queue is fresh per invocation, so a segment that needs review comes back in
  * {@code pending} and is not tracked further; confirming or rejecting one is MCP-only
