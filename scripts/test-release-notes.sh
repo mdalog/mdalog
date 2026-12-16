@@ -21,6 +21,9 @@ commit "feat(cli): add the export command (#21)" "* add export
 commit "fix: keep CRLF line endings on append (#22)"
 commit "docs: explain the index layout (see #3) (#23)" "Body line ending in (#99)"
 commit "ci: speed up the build (#24)"
+# #21 reached main under its commit subject, not its retitled PR title;
+# cliff.toml maps that exact subject to the intended one.
+commit "build(mcp): call the Messages API directly in ClaudeReranker, drop anthropic-java (#21)" "anthropic-java (with kotlin-reflect) made the image too big."
 
 notes="$(cd "$repo" && git cliff --config "$config" --offline --unreleased 2>/dev/null)"
 
@@ -34,6 +37,7 @@ expect() {
 expect "- cli: Add the export command"
 expect "- Keep CRLF line endings on append"
 expect "- Explain the index layout (see #3)"
+expect "- mcp: Build the macOS arm64 MCP binary reliably, reading the API key from the environment"
 if grep -q "speed up the build" <<<"$notes"; then
   echo "a ci: commit reached the notes" >&2
   fail=1
