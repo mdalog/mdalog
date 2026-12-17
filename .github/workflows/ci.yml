@@ -71,6 +71,16 @@ jobs:
           fi
           echo "All commits are signed off."
 
+  # Renders cliff.toml's release notes from a throwaway repository and checks
+  # the lines, so a change to the template or the parsers cannot quietly break
+  # the notes of the next release.
+  release-notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: pipx install git-cliff==2.14.2
+      - run: bash scripts/test-release-notes.sh
+
   verify:
     runs-on: ubuntu-latest
     steps:

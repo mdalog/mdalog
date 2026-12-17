@@ -97,7 +97,9 @@ Tests sit next to their module under `src/test/java`; shared fixtures are in
   `bash scripts/check-commit-subject.sh "fix: keep CRLF line endings on append"`.
   If you change the allowed types, change that script, `cliff.toml` and this
   table together. To preview the next release's notes, run
-  `GITHUB_TOKEN=$(gh auth token) git cliff --unreleased --bump`.
+  `GITHUB_TOKEN=$(gh auth token) git cliff --unreleased --bump`. After any
+  change to `cliff.toml`, run `bash scripts/test-release-notes.sh` (needs
+  git-cliff; `./mvnw verify` does not run it, CI's `release-notes` job does).
 - Larger changes (a new command, a format change, a new MCP operation): open
   an issue first, as [`CONTRIBUTING.md`](./CONTRIBUTING.md) asks.
 - Do not edit `.github/workflows/release.yml`, `docs/brand/` or version

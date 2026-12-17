@@ -29,10 +29,13 @@ tag_pattern = "^v[0-9]+\\.[0-9]+\\.[0-9]+(-.+)?$"
 ignore_tags = "^v[0-9]+\\.[0-9]+\\.[0-9]+-.+$"
 topo_order = false
 sort_commits = "oldest"
-# The squash-merge suffix " (#12)" is dropped; the pull request link comes from
-# the GitHub integration instead.
+# The squash-merge suffix " (#12)" is dropped from the subject; the pull
+# request link comes from the GitHub integration instead. The pattern runs on
+# the whole message, so it is anchored to the end of the first line: a squash
+# commit has a body, and `$` alone would only match the end of that body.
+# scripts/test-release-notes.sh checks this.
 commit_preprocessors = [
-  { pattern = '\s*\(#[0-9]+\)$', replace = "" },
+  { pattern = '\A([^\n]*?)[ \t]*\(#[0-9]+\)(\n|\z)', replace = "${1}${2}" },
 ]
 # The HTML comment in each group name fixes the section order and is stripped
 # when rendering. Types without a group are left out of the notes.
