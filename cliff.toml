@@ -36,6 +36,10 @@ sort_commits = "oldest"
 # scripts/test-release-notes.sh checks this.
 commit_preprocessors = [
   { pattern = '\A([^\n]*?)[ \t]*\(#[0-9]+\)(\n|\z)', replace = "${1}${2}" },
+  # Subjects that reached main other than as their pull request was titled,
+  # matched exactly and mapped to the intended title. main is never rewritten.
+  # 3ddd8d1 (#21): squashed under its one commit's subject, not the PR title.
+  { pattern = '\Abuild\(mcp\): call the Messages API directly in ClaudeReranker, drop anthropic-java(\n|\z)', replace = "fix(mcp): build the macOS arm64 MCP binary reliably, reading the API key from the environment${1}" },
 ]
 # The HTML comment in each group name fixes the section order and is stripped
 # when rendering. Types without a group are left out of the notes.
