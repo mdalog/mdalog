@@ -48,7 +48,7 @@ jobs:
           gh api --paginate --slurp -H "Accept: application/vnd.github.html+json" \
             "repos/${GITHUB_REPOSITORY}/releases" > "${RUNNER_TEMP}/releases.json"
           python3 scripts/site-releases.py "${RUNNER_TEMP}/releases.json" _site site/releases.template.html
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
 
   deploy:
     needs: build
